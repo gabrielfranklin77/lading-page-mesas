@@ -30,9 +30,9 @@ export function Navbar() {
           <Image
             src="/logos/mysaas.png"
             alt="MySAAS"
-            width={120}
-            height={34}
-            className="h-8 w-auto object-contain"
+            width={204}
+            height={58}
+            className="h-14 w-auto object-contain"
             priority
           />
         </a>

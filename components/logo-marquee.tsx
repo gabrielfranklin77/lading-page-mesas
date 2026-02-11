@@ -5,13 +5,13 @@ import { useRef } from "react"
 import Image from "next/image"
 
 const platforms = [
-  { name: "Meta", logo: "/logos/meta.jpg" },
-  { name: "Google Ads", logo: "/logos/google-ads.jpg" },
-  { name: "YouTube Ads", logo: "/logos/youtube-ads.jpg" },
-  { name: "App Store", logo: "/logos/app-store.jpg" },
-  { name: "Google Play", logo: "/logos/google-play.jpg" },
-  { name: "Google Trends", logo: "/logos/google-trends.jpg" },
-  { name: "OpenAI", logo: "/logos/openai.jpg" },
+  { name: "Meta", logo: "/logos/meta.png" },
+  { name: "Google Ads", logo: "/logos/google-ads.png" },
+  { name: "YouTube Ads", logo: "/logos/youtube-ads.png" },
+  { name: "App Store", logo: "/logos/app-store.png" },
+  { name: "Google Play", logo: "/logos/google-play.png" },
+  { name: "Google Trends", logo: "/logos/google-trends.png" },
+  { name: "OpenAI", logo: "/logos/openai.png" },
 ]
 
 export function LogoMarquee() {
@@ -31,9 +31,9 @@ export function LogoMarquee() {
           <Image
             src="/logos/mysaas.png"
             alt="MySAAS"
-            width={180}
-            height={50}
-            className="h-12 w-auto object-contain"
+            width={306}
+            height={85}
+            className="h-20 w-auto object-contain"
           />
           {/* Glow behind logo */}
           <div className="absolute inset-0 blur-3xl bg-[oklch(0.62_0.19_260/0.15)] -z-10 scale-150" />
@@ -66,19 +66,14 @@ export function LogoMarquee() {
               key={`${platform.name}-${index}`}
               className="group flex-shrink-0 mx-6 flex items-center justify-center"
             >
-              <div className="flex items-center gap-3 px-6 py-3 rounded-xl border border-transparent hover:border-[oklch(0.20_0.015_260)] hover:bg-[oklch(0.10_0.015_260/0.5)] transition-all duration-300">
-                <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-[oklch(0.12_0.01_260)] flex items-center justify-center">
-                  <Image
-                    src={platform.logo || "/placeholder.svg"}
-                    alt={platform.name}
-                    width={40}
-                    height={40}
-                    className="object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-300"
-                  />
-                </div>
-                <span className="text-sm font-medium text-[oklch(0.40_0_0)] group-hover:text-[oklch(0.70_0_0)] transition-colors duration-300 whitespace-nowrap">
-                  {platform.name}
-                </span>
+              <div className="flex items-center justify-center px-8 py-4">
+                <Image
+                  src={platform.logo || "/placeholder.svg"}
+                  alt={platform.name}
+                  width={140}
+                  height={40}
+                  className="h-8 w-auto object-contain opacity-50 group-hover:opacity-100 transition-opacity duration-300"
+                />
               </div>
             </div>
           ))}
