@@ -1,7 +1,6 @@
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
-import { LogoMarquee } from "@/components/logo-marquee"
 import { StatsBar } from "@/components/stats-bar"
 import { BentoGrid } from "@/components/bento-grid"
 import { FeatureShowcase } from "@/components/feature-showcase"
@@ -10,14 +9,12 @@ import { Pricing } from "@/components/pricing"
 import { FAQ } from "@/components/faq"
 import { FinalCTA } from "@/components/final-cta"
 import { Footer } from "@/components/footer"
-
 export default function Home() {
   return (
     <SmoothScroll>
       <main className="min-h-screen bg-[oklch(0.07_0.01_260)]">
         <Navbar />
         <Hero />
-        <LogoMarquee />
         <StatsBar />
         <BentoGrid />
         <FeatureShowcase />

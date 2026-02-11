@@ -5,6 +5,17 @@ import { useRef, useEffect, useState } from "react"
 import { ArrowRight, Search, TrendingUp, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SaaSDiscoveryMarquee } from "@/components/saas-discovery-marquee"
+import Image from "next/image"
+
+const platforms = [
+  { name: "Meta", logo: "/logos/meta.png" },
+  { name: "Google Ads", logo: "/logos/google-ads.png" },
+  { name: "YouTube Ads", logo: "/logos/youtube-ads.png" },
+  { name: "App Store", logo: "/logos/app-store.png" },
+  { name: "Google Play", logo: "/logos/google-play.png" },
+  { name: "Google Trends", logo: "/logos/google-trends.png" },
+  { name: "OpenAI", logo: "/logos/openai.png" },
+]
 
 const avatars = [
   "/professional-headshot-1.png",
@@ -269,6 +280,44 @@ export function Hero() {
             <span className="text-[oklch(0.75_0_0)] font-medium">2.000+</span>{" "}
             empreendedores digitais
           </p>
+        </motion.div>
+
+        {/* Dados integrados das maiores plataformas */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 1.0 }}
+          className="flex flex-col items-center gap-6 mt-12 mb-4"
+        >
+          <div className="relative">
+            <Image
+              src="/logos/mysaas.png"
+              alt="MySAAS"
+              width={306}
+              height={85}
+              className="h-20 w-auto object-contain"
+            />
+            <div className="absolute inset-0 blur-3xl bg-[oklch(0.62_0.19_260/0.15)] -z-10 scale-150" />
+          </div>
+          <p className="text-sm uppercase tracking-[0.2em] font-medium text-[oklch(0.62_0.19_260)]">
+            Dados integrados das maiores plataformas
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 mt-2 max-w-4xl mx-auto">
+            {platforms.map((platform) => (
+              <div
+                key={platform.name}
+                className="group flex items-center justify-center"
+              >
+                <Image
+                  src={platform.logo || "/placeholder.svg"}
+                  alt={platform.name}
+                  width={200}
+                  height={56}
+                  className="h-12 sm:h-16 w-auto object-contain opacity-40 group-hover:opacity-90 transition-opacity duration-300"
+                />
+              </div>
+            ))}
+          </div>
         </motion.div>
 
         {/* Live search demo */}
