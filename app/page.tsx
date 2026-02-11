@@ -2,6 +2,7 @@ import { SmoothScroll } from "@/components/smooth-scroll"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import { LogoMarquee } from "@/components/logo-marquee"
+import { StatsBar } from "@/components/stats-bar"
 import { BentoGrid } from "@/components/bento-grid"
 import { FeatureShowcase } from "@/components/feature-showcase"
 import { Testimonials } from "@/components/testimonials"
@@ -17,6 +18,7 @@ export default function Home() {
         <Navbar />
         <Hero />
         <LogoMarquee />
+        <StatsBar />
         <BentoGrid />
         <FeatureShowcase />
         <Testimonials />
