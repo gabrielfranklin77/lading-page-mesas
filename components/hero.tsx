@@ -1,7 +1,8 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { ArrowRight } from "lucide-react"
+import { motion, useInView } from "framer-motion"
+import { useRef, useEffect, useState } from "react"
+import { ArrowRight, Search, TrendingUp, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const avatars = [
@@ -24,14 +25,101 @@ const textRevealVariants = {
   }),
 }
 
+function AnimatedCounter({ target, suffix = "" }: { target: number; suffix: string }) {
+  const [count, setCount] = useState(0)
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true })
+
+  useEffect(() => {
+    if (!isInView) return
+    const duration = 2000
+    const steps = 60
+    const increment = target / steps
+    let current = 0
+    const timer = setInterval(() => {
+      current += increment
+      if (current >= target) {
+        setCount(target)
+        clearInterval(timer)
+      } else {
+        setCount(Math.floor(current))
+      }
+    }, duration / steps)
+    return () => clearInterval(timer)
+  }, [isInView, target])
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {count.toLocaleString("pt-BR")}
+      {suffix}
+    </span>
+  )
+}
+
+function LiveSearchDemo() {
+  const [currentQuery, setCurrentQuery] = useState(0)
+  const queries = [
+    "project management SaaS...",
+    "email marketing tools...",
+    "CRM B2B micro-SaaS...",
+    "fitness app subscription...",
+  ]
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentQuery((prev) => (prev + 1) % queries.length)
+    }, 3000)
+    return () => clearInterval(interval)
+  }, [queries.length])
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.9 }}
+      className="relative max-w-xl mx-auto mt-12"
+    >
+      <div className="relative flex items-center gap-3 px-5 py-4 rounded-2xl bg-[oklch(0.10_0.015_260)] border border-[oklch(0.20_0.015_260)] blue-glow">
+        <Search className="w-5 h-5 text-[oklch(0.62_0.19_260)] shrink-0" />
+        <motion.span
+          key={currentQuery}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.4 }}
+          className="text-[oklch(0.45_0_0)] text-sm sm:text-base"
+        >
+          {queries[currentQuery]}
+        </motion.span>
+        <div className="absolute right-3 flex items-center gap-2">
+          <kbd className="hidden sm:inline-flex px-2 py-1 text-xs bg-[oklch(0.15_0.01_260)] border border-[oklch(0.20_0.015_260)] rounded text-[oklch(0.45_0_0)] font-mono">
+            {"/"} 
+          </kbd>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
 export function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center px-4 pt-24 pb-16 overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950 via-zinc-950 to-zinc-900 pointer-events-none" />
+      {/* Background */}
+      <div className="absolute inset-0 bg-[oklch(0.07_0.01_260)] pointer-events-none" />
 
-      {/* Subtle radial glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-zinc-800/20 rounded-full blur-3xl pointer-events-none" />
+      {/* Radial blue glow */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-[oklch(0.62_0.19_260/0.06)] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-[oklch(0.62_0.19_260/0.08)] rounded-full blur-2xl pointer-events-none" />
+
+      {/* Grid pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(oklch(0.62 0.19 260 / 0.3) 1px, transparent 1px), linear-gradient(90deg, oklch(0.62 0.19 260 / 0.3) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
         {/* Badge */}
@@ -39,31 +127,50 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 mb-8"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[oklch(0.62_0.19_260/0.1)] border border-[oklch(0.62_0.19_260/0.3)] mb-8"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-500 pulse-glow" />
-          <span className="text-sm text-zinc-400">Now in Public Beta</span>
+          <Sparkles className="w-4 h-4 text-[oklch(0.62_0.19_260)]" />
+          <span className="text-sm text-[oklch(0.62_0.19_260)] font-medium">
+            Powered by ATLAS AI
+          </span>
         </motion.div>
 
-        {/* Headline with text mask animation */}
+        {/* Headline */}
         <h1
-          className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6"
+          className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-[oklch(0.97_0_0)] mb-6"
           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
         >
           <span className="block overflow-hidden">
-            <motion.span className="block" variants={textRevealVariants} initial="hidden" animate="visible" custom={0}>
-              Ship faster.
+            <motion.span
+              className="block"
+              variants={textRevealVariants}
+              initial="hidden"
+              animate="visible"
+              custom={0}
+            >
+              Descubra SaaS
             </motion.span>
           </span>
           <span className="block overflow-hidden">
             <motion.span
-              className="block text-zinc-500"
+              className="block gradient-text"
               variants={textRevealVariants}
               initial="hidden"
               animate="visible"
               custom={1}
             >
-              Scale smarter.
+              Lucrativas. Clone.
+            </motion.span>
+          </span>
+          <span className="block overflow-hidden">
+            <motion.span
+              className="block text-[oklch(0.45_0_0)]"
+              variants={textRevealVariants}
+              initial="hidden"
+              animate="visible"
+              custom={2}
+            >
+              Escale.
             </motion.span>
           </span>
         </h1>
@@ -73,10 +180,12 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-base sm:text-lg text-[oklch(0.55_0_0)] max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          The modern platform for teams who ship fast. Built for scale, designed for speed. Everything you need to
-          build, deploy, and grow.
+          Acesse dados de{" "}
+          <span className="text-[oklch(0.97_0_0)] font-semibold">240.000+ marcas SaaS</span>,
+          analise criativos de ads, compare concorrentes e receba oportunidades
+          validadas pela nossa IA estrategica.
         </motion.p>
 
         {/* CTAs */}
@@ -84,29 +193,57 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
         >
           <Button
             size="lg"
-            className="shimmer-btn bg-white text-zinc-950 hover:bg-zinc-200 rounded-full px-8 h-12 text-base font-medium shadow-lg shadow-white/10"
+            className="shimmer-btn bg-[oklch(0.62_0.19_260)] text-[oklch(0.98_0_0)] hover:bg-[oklch(0.55_0.19_260)] rounded-full px-8 h-13 text-base font-medium shadow-lg shadow-[oklch(0.62_0.19_260/0.25)]"
           >
-            Start Building
+            Comecar Gratis
             <ArrowRight className="ml-2 w-4 h-4" />
           </Button>
           <Button
             variant="outline"
             size="lg"
-            className="rounded-full px-8 h-12 text-base font-medium border-zinc-800 text-zinc-300 hover:bg-zinc-900 hover:text-white hover:border-zinc-700 bg-transparent"
+            className="rounded-full px-8 h-13 text-base font-medium border-[oklch(0.20_0.015_260)] text-[oklch(0.75_0_0)] hover:bg-[oklch(0.12_0.01_260)] hover:text-[oklch(0.97_0_0)] hover:border-[oklch(0.30_0.015_260)] bg-transparent"
           >
-            View Demo
+            Ver Demonstracao
           </Button>
+        </motion.div>
+
+        {/* Stats Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          className="grid grid-cols-3 gap-6 max-w-lg mx-auto mb-10"
+        >
+          <div className="text-center">
+            <div className="text-2xl sm:text-3xl font-bold text-[oklch(0.97_0_0)]">
+              <AnimatedCounter target={240} suffix="K+" />
+            </div>
+            <p className="text-xs sm:text-sm text-[oklch(0.45_0_0)] mt-1">Marcas SaaS</p>
+          </div>
+          <div className="text-center">
+            <div className="flex items-center justify-center gap-1 text-2xl sm:text-3xl font-bold text-[oklch(0.97_0_0)]">
+              <TrendingUp className="w-5 h-5 text-[oklch(0.62_0.19_260)]" />
+              <AnimatedCounter target={98} suffix="%" />
+            </div>
+            <p className="text-xs sm:text-sm text-[oklch(0.45_0_0)] mt-1">Precisao</p>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl sm:text-3xl font-bold text-[oklch(0.97_0_0)]">
+              <AnimatedCounter target={50} suffix="+" />
+            </div>
+            <p className="text-xs sm:text-sm text-[oklch(0.45_0_0)] mt-1">Paises</p>
+          </div>
         </motion.div>
 
         {/* Social Proof */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
           className="flex flex-col items-center gap-4"
         >
           <div className="flex items-center -space-x-3">
@@ -115,21 +252,26 @@ export function Hero() {
                 key={index}
                 initial={{ opacity: 0, scale: 0.5, x: -20 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.8 + index * 0.1 }}
+                transition={{ duration: 0.4, delay: 0.9 + index * 0.1 }}
                 className="relative"
               >
                 <img
                   src={avatar || "/placeholder.svg"}
                   alt=""
-                  className="w-10 h-10 rounded-full border-2 border-zinc-950 object-cover"
+                  className="w-10 h-10 rounded-full border-2 border-[oklch(0.07_0.01_260)] object-cover"
                 />
               </motion.div>
             ))}
           </div>
-          <p className="text-sm text-zinc-500">
-            Trusted by <span className="text-zinc-300 font-medium">2,000+</span> teams worldwide
+          <p className="text-sm text-[oklch(0.45_0_0)]">
+            Usado por{" "}
+            <span className="text-[oklch(0.75_0_0)] font-medium">2.000+</span>{" "}
+            empreendedores digitais
           </p>
         </motion.div>
+
+        {/* Live search demo */}
+        <LiveSearchDemo />
       </div>
     </section>
   )
