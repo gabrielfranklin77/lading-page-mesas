@@ -1,2 +1,0 @@
-# v0-1-oWpY1VYCT6aluWGq8clT2NyS-TwNXKR5OzsE
-v0 chat TwNXKR5OzsE
