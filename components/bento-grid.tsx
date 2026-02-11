@@ -330,14 +330,14 @@ export function BentoGrid() {
                   {feature.visual === "trends" && <TrendChart />}
                   {feature.visual === "compare" && (
                     <div className="mt-4 grid grid-cols-2 gap-2">
-                      {["Brand A", "Brand B"].map((name) => (
+                      {[{ name: "Calendly", mrr: "$48K" }, { name: "Loom", mrr: "$32K" }].map((brand) => (
                         <div
-                          key={name}
+                          key={brand.name}
                           className="px-3 py-2 rounded-lg bg-[oklch(0.12_0.01_260)] border border-[oklch(0.18_0.015_260)] text-center"
                         >
-                          <p className="text-xs text-[oklch(0.45_0_0)]">{name}</p>
+                          <p className="text-xs text-[oklch(0.45_0_0)]">{brand.name}</p>
                           <p className="text-sm font-mono text-[oklch(0.97_0_0)] mt-1">
-                            ${Math.floor(Math.random() * 50 + 10)}K
+                            {brand.mrr}
                           </p>
                         </div>
                       ))}
