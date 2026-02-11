@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion"
 import { useRef, useEffect, useState } from "react"
 import { ArrowRight, Search, TrendingUp, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SaaSDiscoveryMarquee } from "@/components/saas-discovery-marquee"
 
 const avatars = [
   "/professional-headshot-1.png",
@@ -77,7 +78,7 @@ function LiveSearchDemo() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.9 }}
-      className="relative max-w-xl mx-auto mt-12"
+      className="relative max-w-xl mx-auto mt-10"
     >
       <div className="relative flex items-center gap-3 px-5 py-4 rounded-2xl bg-[oklch(0.10_0.015_260)] border border-[oklch(0.20_0.015_260)] blue-glow">
         <Search className="w-5 h-5 text-[oklch(0.62_0.19_260)] shrink-0" />
@@ -93,7 +94,7 @@ function LiveSearchDemo() {
         </motion.span>
         <div className="absolute right-3 flex items-center gap-2">
           <kbd className="hidden sm:inline-flex px-2 py-1 text-xs bg-[oklch(0.15_0.01_260)] border border-[oklch(0.20_0.015_260)] rounded text-[oklch(0.45_0_0)] font-mono">
-            {"/"} 
+            {"/"}
           </kbd>
         </div>
       </div>
@@ -103,7 +104,7 @@ function LiveSearchDemo() {
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center px-4 pt-24 pb-16 overflow-hidden">
+    <section className="relative flex flex-col items-center justify-center px-4 pt-28 pb-0 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-[oklch(0.07_0.01_260)] pointer-events-none" />
 
@@ -193,7 +194,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10"
         >
           <Button
             size="lg"
@@ -216,7 +217,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.7 }}
-          className="grid grid-cols-3 gap-6 max-w-lg mx-auto mb-10"
+          className="grid grid-cols-3 gap-6 max-w-lg mx-auto mb-8"
         >
           <div className="text-center">
             <div className="text-2xl sm:text-3xl font-bold text-[oklch(0.97_0_0)]">
@@ -244,7 +245,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex flex-col items-center gap-4"
+          className="flex flex-col items-center gap-4 mb-6"
         >
           <div className="flex items-center -space-x-3">
             {avatars.map((avatar, index) => (
@@ -272,6 +273,11 @@ export function Hero() {
 
         {/* Live search demo */}
         <LiveSearchDemo />
+      </div>
+
+      {/* SaaS Discovery Marquee - like Proven SaaS */}
+      <div className="relative z-10 w-full mt-12">
+        <SaaSDiscoveryMarquee />
       </div>
     </section>
   )
