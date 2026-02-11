@@ -3,217 +3,177 @@
 import { motion, useInView } from "framer-motion"
 import { useRef, useEffect, useState } from "react"
 import {
-  Search,
-  ImageIcon,
-  GitCompareArrows,
-  TrendingUp,
-  Brain,
-  Star,
-  Bell,
-  BarChart3,
-  Play,
-  Eye,
-  MousePointerClick,
-  ArrowUpRight,
-  Smartphone,
-  Globe,
-  Youtube,
-  CheckCircle2,
-  MessageSquare,
-  Zap,
-  ExternalLink,
-  DollarSign,
-  Target,
-  Activity,
+  Search, ImageIcon, GitCompareArrows, TrendingUp, Brain, Star, Bell, BarChart3,
+  Play, Eye, MousePointerClick, ArrowUpRight, Smartphone, Globe, Youtube,
+  CheckCircle2, MessageSquare, Zap, ExternalLink, DollarSign, Target, Activity,
+  Users, MapPin, Clock, Flame, Calendar,
 } from "lucide-react"
 
-/* ── API Data (pulled from MySAAS API /api/brands) ──────── */
+/* ── Real API Data from /api/brands (sorted by revenue) ── */
 const API_BRANDS = [
-  { name: "Shopify", url: "shopify.com", cat: "E-commerce", country: "UK", rev: 99000000, ads: 812, activeAds: 186, tech: "React", score: 72 },
-  { name: "OpenAI", url: "openai.com", cat: "B2C SaaS", country: "UK", rev: 53300000, ads: 774, activeAds: 289, tech: "Next.js", score: 84 },
-  { name: "Disney+", url: "disneyplus.com", cat: "Content & Media", country: "UK", rev: 100000000, ads: 1313, activeAds: 410, tech: "React", score: 68 },
-  { name: "Samsung", url: "samsung.com", cat: "B2B SaaS", country: "UK", rev: 52700000, ads: 419, activeAds: 127, tech: "Vue.js", score: 61 },
-  { name: "American Express", url: "americanexpress.com", cat: "B2C SaaS", country: "UK", rev: 68900000, ads: 1170, activeAds: 345, tech: "React", score: 55 },
-  { name: "Paramount+", url: "paramountplus.com", cat: "Content & Media", country: "UK", rev: 99000000, ads: 1100, activeAds: 380, tech: "Next.js", score: 71 },
-  { name: "Sky", url: "sky.com", cat: "Content & Media", country: "UK", rev: 261633225, ads: 3956, activeAds: 313, tech: "Next.js", score: 45 },
-  { name: "Meta Quest", url: "meta.com", cat: "Hardware & VR", country: "UK", rev: 54600000, ads: 603, activeAds: 198, tech: "React", score: 63 },
+  { name: "Sky", url: "sky.com", cat: "Content & Media", country: "UK", rev: 261633225, mrr: 0, ads: 3956, activeAds: 313, inactiveAds: 3643, reach: 1744221474, adSpend: 174422150, tech: "Next.js", score: 2, duration: 211, desc: "Reward program for Sky customers", angle: "Gamified experiences", platforms: "facebook, instagram" },
+  { name: "Alibaba.com", url: "m.alibaba.com", cat: "B2B SaaS", country: "Global", rev: 180224550, mrr: 8972550, ads: 87966, activeAds: 27362, inactiveAds: 60604, reach: 1629450555, adSpend: 0, tech: "Unknown", score: 0, duration: 0, desc: "B2B marketplace", angle: "Global wholesale", platforms: "facebook, instagram" },
+  { name: "Shopify", url: "shopify.com", cat: "E-commerce SaaS", country: "UK", rev: 98961675, mrr: 0, ads: 812, activeAds: 773, inactiveAds: 39, reach: 735567951, adSpend: 0, tech: "Shopify", score: 0, duration: 0, desc: "E-commerce platform", angle: "All-in-one commerce", platforms: "facebook, instagram" },
+  { name: "Disney+", url: "disneyplus.com", cat: "Content & Media", country: "UK", rev: 100000560, mrr: 0, ads: 1313, activeAds: 187, inactiveAds: 1126, reach: 665637386, adSpend: 0, tech: "Next.js", score: 0, duration: 0, desc: "Streaming service", angle: "Family entertainment", platforms: "facebook, instagram" },
+  { name: "OpenAI", url: "chatgpt.com", cat: "B2C SaaS", country: "UK", rev: 53258910, mrr: 1448100, ads: 774, activeAds: 274, inactiveAds: 500, reach: 357193412, adSpend: 0, tech: "Express.js", score: 0, duration: 0, desc: "AI assistant platform", angle: "Conversational AI", platforms: "facebook, instagram" },
+  { name: "Samsung", url: "samsung.com", cat: "B2B SaaS", country: "UK", rev: 52682010, mrr: 12582900, ads: 419, activeAds: 419, inactiveAds: 0, reach: 351213387, adSpend: 0, tech: "Unknown", score: 0, duration: 0, desc: "Electronics giant", angle: "Innovation leader", platforms: "facebook, instagram" },
+  { name: "American Express", url: "americanexpress.com", cat: "B2C SaaS", country: "UK", rev: 68867850, mrr: 13099500, ads: 1170, activeAds: 418, inactiveAds: 752, reach: 459119027, adSpend: 0, tech: "Express.js", score: 0, duration: 0, desc: "Financial services", angle: "Premium rewards", platforms: "facebook, instagram" },
+  { name: "Paramount+", url: "paramountplus.com", cat: "Content & Media", country: "UK", rev: 98967660, mrr: 0, ads: 1100, activeAds: 204, inactiveAds: 896, reach: 658908852, adSpend: 0, tech: "Next.js", score: 0, duration: 0, desc: "Streaming service", angle: "Exclusive content", platforms: "facebook, instagram" },
 ]
 
-function formatRevenue(n: number) {
+/* Real Sky Brand Detail from /api/brands/:id */
+const SKY_DETAIL = {
+  reachByGender: { male: 1016871406, female: 706431331, unknown: 20918737 },
+  reachByAge: { "18-24": 247671513, "25-34": 471579718, "35-44": 378811851, "45-54": 267164983, "55-64": 223759007, "65+": 155228451 },
+  topLandingPages: { "/broadband": 65, "/s/deals": 53, "/vip": 30, "/app/tab/vip": 27, "/s": 22 },
+  featuredAd: { text: "Get 99% coverage so you're covered for when it matters most!", headline: "Expect more with Sky Mobile", reach: 15268266 },
+}
+
+/* Real Ads from /api/brands/:id/ads */
+const REAL_ADS = [
+  { brand: "Sky", url: "sky.com", copy: "Get 99% coverage so you're covered for when it matters most!", headline: "Expect more with Sky Mobile", format: "video", reach: 15268266, status: "inactive", days: 24, platform: "facebook" },
+  { brand: "Sky", url: "sky.com", copy: "Feel Something Extraordinary with Sky TV, Netflix & discovery+", headline: "Sky Essential TV for \u00a315 a month.", format: "image", reach: 10907700, status: "inactive", days: 50, platform: "facebook" },
+  { brand: "Alibaba.com", url: "m.alibaba.com", copy: "Source from verified suppliers worldwide", headline: "Alibaba.com - Global B2B Marketplace", format: "carousel", reach: 28000000, status: "active", days: 120, platform: "facebook" },
+]
+
+/* Real Editor Picks from /api/editor-picks */
+const EDITOR_PICKS = {
+  yesterday: { name: "TCL Mobile", logo: "https://graph.facebook.com/311936329738267/picture?type=large", cat: "Eletronicos Domesticos", mrr: 70176, ads: 847, headline: "TCL Mobile: 6,5 milhoes alcancados e R$ 842 mil em receita com Smart TVs", score: 78, topRevenue: "$14163 est" },
+  today: { name: "Sammontana", logo: "https://graph.facebook.com/214530628575931/picture?type=large", cat: "Assinatura de Sorvetes", mrr: 130578, ads: 10, headline: "Sammontana: +14M alcancados e sabores sazonais que conquistam fas!", score: 85, topRevenue: "$325043 est" },
+}
+
+function fmt(n: number) {
+  if (n >= 1_000_000_000) return `$${(n / 1_000_000_000).toFixed(1)}B`
   if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`
   if (n >= 1_000) return `$${(n / 1_000).toFixed(0)}K`
   return `$${n}`
 }
-
-function getFavicon(url: string) {
-  return `https://www.google.com/s2/favicons?domain=${url}&sz=64`
+function fmtReach(n: number) {
+  if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(1)}B`
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
+  if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`
+  return `${n}`
 }
+function fav(url: string) { return `https://www.google.com/s2/favicons?domain=${url}&sz=64` }
+function adHealth(active: number, total: number) { return total > 0 ? Math.round((active / total) * 100) : 0 }
 
-/* ── Animation ─────────────────────────────────────────── */
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-}
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-}
+const containerV = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }
+const itemV = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } }
 
-/* ── 1. SEARCH UI (col-span-2) ─────────────────────────── */
+/* ── 1. SEARCH UI (real brands table) ────────────────────── */
 function SearchUI() {
   const brands = API_BRANDS.slice(0, 5)
-  const [highlighted, setHighlighted] = useState(0)
-  const [searchText, setSearchText] = useState("")
-  const searchTerms = ["Shopify", "OpenAI", "Disney"]
-
+  const [hl, setHl] = useState(0)
+  const [txt, setTxt] = useState("")
+  const terms = ["Shopify", "OpenAI", "Disney+", "Sky", "Samsung"]
+  useEffect(() => { const t = setInterval(() => setHl(p => (p + 1) % brands.length), 2400); return () => clearInterval(t) }, [brands.length])
   useEffect(() => {
-    const t = setInterval(() => setHighlighted((p) => (p + 1) % brands.length), 2400)
-    return () => clearInterval(t)
-  }, [brands.length])
-
-  useEffect(() => {
-    let termIdx = 0
-    let charIdx = 0
-    let deleting = false
-    const interval = setInterval(() => {
-      const term = searchTerms[termIdx]
-      if (!deleting) {
-        charIdx++
-        setSearchText(term.slice(0, charIdx))
-        if (charIdx === term.length) {
-          deleting = true
-          setTimeout(() => {}, 1200)
-        }
-      } else {
-        charIdx--
-        setSearchText(term.slice(0, charIdx))
-        if (charIdx === 0) {
-          deleting = false
-          termIdx = (termIdx + 1) % searchTerms.length
-        }
-      }
-    }, 120)
-    return () => clearInterval(interval)
+    let ti = 0, ci = 0, del = false
+    const iv = setInterval(() => {
+      const w = terms[ti]
+      if (!del) { ci++; setTxt(w.slice(0, ci)); if (ci === w.length) del = true }
+      else { ci--; setTxt(w.slice(0, ci)); if (ci === 0) { del = false; ti = (ti + 1) % terms.length } }
+    }, 110)
+    return () => clearInterval(iv)
   }, [])
 
   return (
     <div className="mt-4 rounded-xl overflow-hidden border border-[oklch(0.16_0.015_260)] bg-[oklch(0.06_0.008_260)]">
-      {/* Search bar */}
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[oklch(0.14_0.01_260)]">
         <Search className="w-3.5 h-3.5 text-[oklch(0.62_0.19_260)]" />
-        <span className="text-xs text-[oklch(0.55_0_0)] flex-1">
-          {searchText}<span className="animate-pulse text-[oklch(0.62_0.19_260)]">|</span>
-        </span>
-        <span className="text-[9px] px-2 py-0.5 bg-[oklch(0.62_0.19_260/0.1)] border border-[oklch(0.62_0.19_260/0.2)] rounded-full text-[oklch(0.62_0.19_260)] font-mono font-medium">240K+ marcas</span>
+        <span className="text-xs text-[oklch(0.55_0_0)] flex-1">{txt}<span className="animate-pulse text-[oklch(0.62_0.19_260)]">|</span></span>
+        <span className="text-[9px] px-2 py-0.5 bg-[oklch(0.62_0.19_260/0.1)] border border-[oklch(0.62_0.19_260/0.2)] rounded-full text-[oklch(0.62_0.19_260)] font-mono font-medium">240K+</span>
       </div>
-      {/* Column headers */}
-      <div className="grid grid-cols-[1fr_80px_70px_50px] px-4 py-1.5 text-[8px] text-[oklch(0.35_0_0)] uppercase tracking-widest border-b border-[oklch(0.10_0.008_260)]">
-        <span>Marca</span><span className="text-right">Receita</span><span className="text-right">Ads</span><span className="text-right">Score</span>
+      <div className="grid grid-cols-[1fr_72px_72px_48px] px-4 py-1.5 text-[8px] text-[oklch(0.35_0_0)] uppercase tracking-widest border-b border-[oklch(0.10_0.008_260)]">
+        <span>Marca</span><span className="text-right">Receita</span><span className="text-right">Reach</span><span className="text-right">Ads</span>
       </div>
-      {/* Rows */}
-      {brands.map((b, i) => (
-        <motion.div
-          key={b.name}
-          animate={{ backgroundColor: i === highlighted ? "oklch(0.62 0.19 260 / 0.06)" : "transparent" }}
-          className="grid grid-cols-[1fr_80px_70px_50px] items-center px-4 py-2 border-b border-[oklch(0.09_0.008_260)] last:border-b-0 cursor-pointer hover:bg-[oklch(0.62_0.19_260/0.03)] transition-colors"
-        >
-          <div className="flex items-center gap-2.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={getFavicon(b.url) || "/placeholder.svg"} alt={b.name} className="w-5 h-5 rounded" />
-            <div>
-              <p className="text-[11px] font-semibold text-[oklch(0.92_0_0)] leading-tight">{b.name}</p>
-              <p className="text-[8px] text-[oklch(0.40_0_0)]">{b.cat}</p>
+      {brands.map((b, i) => {
+        const health = adHealth(b.activeAds, b.ads)
+        return (
+          <motion.div key={b.name} animate={{ backgroundColor: i === hl ? "oklch(0.62 0.19 260 / 0.06)" : "transparent" }}
+            className="grid grid-cols-[1fr_72px_72px_48px] items-center px-4 py-2 border-b border-[oklch(0.09_0.008_260)] last:border-b-0 cursor-pointer hover:bg-[oklch(0.62_0.19_260/0.03)] transition-colors">
+            <div className="flex items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={fav(b.url) || "/placeholder.svg"} alt={b.name} className="w-5 h-5 rounded" />
+              <div>
+                <p className="text-[11px] font-semibold text-[oklch(0.92_0_0)] leading-tight">{b.name}</p>
+                <div className="flex items-center gap-1 mt-0.5">
+                  <span className="text-[7px] text-[oklch(0.40_0_0)]">{b.cat}</span>
+                  <span className="text-[7px] text-[oklch(0.25_0_0)]">-</span>
+                  <span className="text-[7px] text-[oklch(0.35_0_0)]">{b.country}</span>
+                </div>
+              </div>
             </div>
-          </div>
-          <p className="text-[11px] font-mono text-[oklch(0.92_0_0)] text-right">{formatRevenue(b.rev)}</p>
-          <div className="text-right">
-            <span className="text-[10px] font-mono text-[oklch(0.62_0.19_260)]">{b.activeAds}</span>
-            <span className="text-[8px] text-[oklch(0.30_0_0)]">/{b.ads}</span>
-          </div>
-          <div className="flex justify-end">
-            <span className={`text-[9px] font-bold w-7 text-center py-0.5 rounded ${
-              b.score >= 80 ? "bg-[oklch(0.70_0.18_150/0.15)] text-[oklch(0.70_0.18_150)]"
-              : b.score >= 65 ? "bg-[oklch(0.62_0.19_260/0.15)] text-[oklch(0.62_0.19_260)]"
-              : "bg-[oklch(0.55_0.12_85/0.15)] text-[oklch(0.65_0.12_85)]"
-            }`}>{b.score}</span>
-          </div>
-        </motion.div>
-      ))}
+            <p className="text-[10px] font-mono text-[oklch(0.92_0_0)] text-right">{fmt(b.rev)}</p>
+            <p className="text-[10px] font-mono text-[oklch(0.55_0_0)] text-right">{fmtReach(b.reach)}</p>
+            <div className="text-right">
+              <span className={`text-[9px] font-mono ${health > 50 ? "text-[oklch(0.70_0.18_150)]" : health > 20 ? "text-[oklch(0.65_0.12_85)]" : "text-[oklch(0.50_0_0)]"}`}>{b.activeAds}</span>
+              <span className="text-[7px] text-[oklch(0.25_0_0)]">/{b.ads}</span>
+            </div>
+          </motion.div>
+        )
+      })}
     </div>
   )
 }
 
-/* ── 2. AD GALLERY UI ──────────────────────────────────── */
+/* ── 2. ADS GALLERY (real ads from API) ──────────────────── */
 function AdsGalleryUI() {
-  const [activeAd, setActiveAd] = useState(0)
-  const ads = [
-    { brand: "OpenAI", url: "openai.com", format: "Video", impressions: "12.4M", ctr: "4.2%", spend: "$89.3K", status: "Ativo", days: 47 },
-    { brand: "Shopify", url: "shopify.com", format: "Carousel", impressions: "8.1M", ctr: "3.8%", spend: "$52.1K", status: "Ativo", days: 32 },
-    { brand: "Disney+", url: "disneyplus.com", format: "Static", impressions: "5.6M", ctr: "2.1%", spend: "$31.7K", status: "Pausado", days: 15 },
-  ]
-
-  useEffect(() => {
-    const t = setInterval(() => setActiveAd((p) => (p + 1) % ads.length), 3500)
-    return () => clearInterval(t)
-  }, [ads.length])
-
-  const ad = ads[activeAd]
+  const [idx, setIdx] = useState(0)
+  useEffect(() => { const t = setInterval(() => setIdx(p => (p + 1) % REAL_ADS.length), 3500); return () => clearInterval(t) }, [])
+  const ad = REAL_ADS[idx]
+  const isActive = ad.status === "active"
 
   return (
     <div className="mt-4 rounded-xl overflow-hidden border border-[oklch(0.16_0.015_260)] bg-[oklch(0.06_0.008_260)]">
-      {/* Ad preview */}
-      <div className="relative h-28 bg-gradient-to-br from-[oklch(0.10_0.02_260)] to-[oklch(0.06_0.01_240)] flex items-center justify-center border-b border-[oklch(0.14_0.01_260)]">
-        <div className="flex flex-col items-center gap-2">
-          <div className="w-12 h-12 rounded-xl bg-[oklch(0.62_0.19_260/0.08)] border border-[oklch(0.62_0.19_260/0.2)] flex items-center justify-center">
-            <Play className="w-5 h-5 text-[oklch(0.62_0.19_260)]" />
-          </div>
-          <span className="text-[9px] text-[oklch(0.40_0_0)]">{ad.format} Ad</span>
+      <div className="relative h-28 bg-gradient-to-br from-[oklch(0.10_0.02_260)] to-[oklch(0.06_0.01_240)] flex flex-col items-center justify-center border-b border-[oklch(0.14_0.01_260)] px-3">
+        <div className="w-10 h-10 rounded-xl bg-[oklch(0.62_0.19_260/0.08)] border border-[oklch(0.62_0.19_260/0.2)] flex items-center justify-center mb-2">
+          {ad.format === "video" ? <Play className="w-4 h-4 text-[oklch(0.62_0.19_260)]" /> : <ImageIcon className="w-4 h-4 text-[oklch(0.62_0.19_260)]" />}
         </div>
-        {/* Status badge */}
+        <p className="text-[8px] text-[oklch(0.50_0_0)] text-center leading-relaxed max-w-[90%] line-clamp-2">{ad.copy}</p>
         <div className="absolute top-2 right-2">
-          <span className={`text-[8px] px-2 py-0.5 rounded-full font-medium ${
-            ad.status === "Ativo" ? "bg-[oklch(0.70_0.18_150/0.15)] text-[oklch(0.70_0.18_150)]" : "bg-[oklch(0.55_0.12_85/0.15)] text-[oklch(0.65_0.12_85)]"
-          }`}>{ad.status}</span>
+          <span className={`text-[7px] px-1.5 py-0.5 rounded-full font-medium ${isActive ? "bg-[oklch(0.70_0.18_150/0.15)] text-[oklch(0.70_0.18_150)]" : "bg-[oklch(0.45_0.08_60/0.15)] text-[oklch(0.55_0.08_60)]"}`}>
+            {isActive ? "Ativo" : "Inativo"}
+          </span>
         </div>
-        {/* Brand */}
         <div className="absolute top-2 left-2 flex items-center gap-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={getFavicon(ad.url) || "/placeholder.svg"} alt={ad.brand} className="w-4 h-4 rounded" />
-          <span className="text-[9px] font-medium text-[oklch(0.75_0_0)]">{ad.brand}</span>
+          <img src={fav(ad.url) || "/placeholder.svg"} alt={ad.brand} className="w-4 h-4 rounded" />
+          <span className="text-[8px] font-medium text-[oklch(0.75_0_0)]">{ad.brand}</span>
         </div>
-        {/* Duration */}
+        <div className="absolute bottom-2 left-2 flex items-center gap-1">
+          <Clock className="w-2.5 h-2.5 text-[oklch(0.30_0_0)]" />
+          <span className="text-[7px] text-[oklch(0.35_0_0)] font-mono">{ad.days}d</span>
+        </div>
         <div className="absolute bottom-2 right-2">
-          <span className="text-[8px] text-[oklch(0.35_0_0)] font-mono">{ad.days} dias ativo</span>
+          <span className="text-[7px] px-1.5 py-0.5 rounded bg-[oklch(0.10_0.01_260)] text-[oklch(0.45_0_0)] border border-[oklch(0.14_0.01_260)] capitalize">{ad.format}</span>
         </div>
       </div>
-      {/* Metrics */}
       <div className="grid grid-cols-3 divide-x divide-[oklch(0.10_0.008_260)]">
         {[
-          { icon: Eye, label: "Impressoes", val: ad.impressions },
-          { icon: MousePointerClick, label: "CTR", val: ad.ctr },
-          { icon: DollarSign, label: "Gasto Est.", val: ad.spend },
-        ].map((m) => (
+          { icon: Eye, label: "Alcance", val: fmtReach(ad.reach) },
+          { icon: Globe, label: "Plataforma", val: ad.platform },
+          { icon: Calendar, label: "Duracao", val: `${ad.days} dias` },
+        ].map(m => (
           <div key={m.label} className="px-3 py-2.5 text-center">
             <m.icon className="w-3 h-3 text-[oklch(0.40_0_0)] mx-auto mb-1" />
-            <p className="text-[11px] font-mono font-semibold text-[oklch(0.92_0_0)]">{m.val}</p>
+            <p className="text-[10px] font-mono font-semibold text-[oklch(0.92_0_0)] capitalize">{m.val}</p>
             <p className="text-[7px] text-[oklch(0.35_0_0)] uppercase tracking-widest mt-0.5">{m.label}</p>
           </div>
         ))}
       </div>
-      {/* Pagination dots */}
       <div className="flex justify-center gap-1.5 py-2 border-t border-[oklch(0.10_0.008_260)]">
-        {ads.map((_, i) => (
-          <div key={i} className={`w-1.5 h-1.5 rounded-full transition-all ${i === activeAd ? "bg-[oklch(0.62_0.19_260)] w-4" : "bg-[oklch(0.20_0.01_260)]"}`} />
+        {REAL_ADS.map((_, i) => (
+          <div key={i} className={`h-1.5 rounded-full transition-all ${i === idx ? "bg-[oklch(0.62_0.19_260)] w-4" : "bg-[oklch(0.20_0.01_260)] w-1.5"}`} />
         ))}
       </div>
     </div>
   )
 }
 
-/* ── 3. ATLAS AI CHAT ──────────────────────────────────── */
+/* ── 3. ATLAS AI (real Shopify analysis) ─────────────────── */
 function AtlasAIUI() {
   const [phase, setPhase] = useState(0)
-
   useEffect(() => {
     const t1 = setTimeout(() => setPhase(1), 600)
     const t2 = setTimeout(() => setPhase(2), 1800)
@@ -223,40 +183,35 @@ function AtlasAIUI() {
 
   return (
     <div className="mt-4 rounded-xl overflow-hidden border border-[oklch(0.16_0.015_260)] bg-[oklch(0.06_0.008_260)]">
-      {/* Header */}
       <div className="flex items-center gap-2 px-3 py-2 border-b border-[oklch(0.14_0.01_260)]">
         <div className="w-5 h-5 rounded-full bg-[oklch(0.62_0.19_260/0.2)] flex items-center justify-center">
           <Brain className="w-3 h-3 text-[oklch(0.62_0.19_260)]" />
         </div>
         <span className="text-[10px] font-semibold text-[oklch(0.80_0_0)]">ATLAS</span>
         <span className="text-[7px] px-1.5 py-0.5 rounded-full bg-[oklch(0.62_0.19_260/0.1)] text-[oklch(0.62_0.19_260)] border border-[oklch(0.62_0.19_260/0.2)]">Modo Estrategico</span>
-        <div className="ml-auto flex items-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.70_0.18_150)] pulse-glow" />
-          <span className="text-[7px] text-[oklch(0.70_0.18_150)]">Online</span>
-        </div>
+        <div className="ml-auto flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.70_0.18_150)]" /><span className="text-[7px] text-[oklch(0.70_0.18_150)]">Online</span></div>
       </div>
-      {/* Messages */}
       <div className="p-3 space-y-2.5 min-h-[100px]">
         {phase >= 1 && (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex justify-end">
             <div className="max-w-[80%] px-3 py-2 rounded-xl rounded-br-sm bg-[oklch(0.62_0.19_260/0.12)] border border-[oklch(0.62_0.19_260/0.15)] text-[9px] text-[oklch(0.88_0_0)] leading-relaxed">
-              Analise o Shopify como oportunidade de SaaS
+              Analise a Sky como oportunidade
             </div>
           </motion.div>
         )}
         {phase >= 2 && (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex justify-start">
             <div className="max-w-[90%] px-3 py-2 rounded-xl rounded-bl-sm bg-[oklch(0.10_0.01_260)] border border-[oklch(0.16_0.015_260)] text-[9px] text-[oklch(0.70_0_0)] leading-relaxed">
-              <p className="font-semibold text-[oklch(0.62_0.19_260)] mb-1">Shopify - Score: 72/100</p>
-              Receita estimada: $99M. 812 anuncios rastreados (186 ativos). Mercado saturado mas com oportunidades em nichos verticais.
+              <p className="font-semibold text-[oklch(0.62_0.19_260)] mb-1">Sky - Receita: $261.6M</p>
+              3.956 ads rastreados (313 ativos). Reach de 1.7B. Publico: 58% masculino, 42% feminino. Maior faixa: 25-34 anos (27%).
             </div>
           </motion.div>
         )}
         {phase >= 3 && (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex justify-start">
             <div className="max-w-[90%] px-3 py-2 rounded-xl rounded-bl-sm bg-[oklch(0.10_0.01_260)] border border-[oklch(0.62_0.19_260/0.12)] text-[9px] text-[oklch(0.70_0_0)] leading-relaxed">
-              <p className="font-semibold text-[oklch(0.75_0.15_85)] mb-1">Recomendacao</p>
-              Foque em Shopify Apps para nichos de dropshipping de nicho. CPA medio $34. ROI esperado 4.2x.
+              <p className="font-semibold text-[oklch(0.75_0.15_85)] mb-1">Analise IA</p>
+              Heavy competition, complex partnerships needed. Score: 2/100. Foque em nichos verticais como broadband bundles.
             </div>
           </motion.div>
         )}
@@ -268,67 +223,58 @@ function AtlasAIUI() {
           </div>
         )}
       </div>
-      {/* Input */}
       <div className="flex items-center gap-2 px-3 py-2 border-t border-[oklch(0.14_0.01_260)]">
         <MessageSquare className="w-3 h-3 text-[oklch(0.30_0_0)]" />
         <span className="text-[9px] text-[oklch(0.30_0_0)]">Pergunte ao ATLAS sobre qualquer SaaS...</span>
-        <div className="ml-auto">
-          <ArrowUpRight className="w-3 h-3 text-[oklch(0.62_0.19_260)]" />
-        </div>
+        <div className="ml-auto"><ArrowUpRight className="w-3 h-3 text-[oklch(0.62_0.19_260)]" /></div>
       </div>
     </div>
   )
 }
 
-/* ── 4. COMPARE UI ─────────────────────────────────────── */
+/* ── 4. COMPARE (Shopify vs OpenAI real data) ────────────── */
 function CompareUI() {
-  const brands = [
-    { ...API_BRANDS[0], growth: "+14%", convRate: "3.2%" },
-    { ...API_BRANDS[1], growth: "+38%", convRate: "5.7%" },
-  ]
+  const a = API_BRANDS.find(b => b.name === "Shopify")!
+  const b2 = API_BRANDS.find(b => b.name === "OpenAI")!
 
   return (
     <div className="mt-4 rounded-xl overflow-hidden border border-[oklch(0.16_0.015_260)] bg-[oklch(0.06_0.008_260)]">
-      {/* Header */}
-      <div className="flex items-center justify-center gap-6 px-3 py-2 border-b border-[oklch(0.14_0.01_260)]">
-        {brands.map((b, i) => (
-          <div key={b.name} className="flex items-center gap-1.5">
+      <div className="flex items-center justify-center gap-4 px-3 py-2 border-b border-[oklch(0.14_0.01_260)]">
+        {[a, b2].map((br, i) => (
+          <div key={br.name} className="flex items-center gap-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={getFavicon(b.url) || "/placeholder.svg"} alt={b.name} className="w-4 h-4 rounded" />
-            <span className="text-[10px] font-semibold text-[oklch(0.88_0_0)]">{b.name}</span>
-            {i === 0 && <span className="text-[8px] text-[oklch(0.30_0_0)] mx-2">vs</span>}
+            <img src={fav(br.url) || "/placeholder.svg"} alt={br.name} className="w-4 h-4 rounded" />
+            <span className="text-[10px] font-semibold text-[oklch(0.88_0_0)]">{br.name}</span>
+            {i === 0 && <span className="text-[8px] text-[oklch(0.30_0_0)] mx-1.5">vs</span>}
           </div>
         ))}
       </div>
-      {/* Comparison rows */}
       <div className="divide-y divide-[oklch(0.09_0.008_260)]">
         {[
-          { label: "Receita Est.", vals: brands.map(b => formatRevenue(b.rev)) },
-          { label: "Ads Ativos", vals: brands.map(b => `${b.activeAds}`) },
-          { label: "Total Ads", vals: brands.map(b => `${b.ads}`) },
-          { label: "Growth", vals: brands.map(b => b.growth) },
-          { label: "Score", vals: brands.map(b => `${b.score}/100`) },
-        ].map((row) => (
-          <div key={row.label} className="grid grid-cols-[1fr_70px_70px] items-center px-3 py-1.5">
+          { label: "Receita Est.", vals: [fmt(a.rev), fmt(b2.rev)] },
+          { label: "MRR", vals: [a.mrr ? fmt(a.mrr) : "N/A", b2.mrr ? fmt(b2.mrr) : "N/A"] },
+          { label: "Ads Ativos", vals: [`${a.activeAds}/${a.ads}`, `${b2.activeAds}/${b2.ads}`] },
+          { label: "Alcance Total", vals: [fmtReach(a.reach), fmtReach(b2.reach)] },
+          { label: "Tecnologia", vals: [a.tech, b2.tech] },
+          { label: "Plataformas", vals: [a.platforms, b2.platforms] },
+        ].map(row => (
+          <div key={row.label} className="grid grid-cols-[1fr_72px_72px] items-center px-3 py-1.5">
             <span className="text-[8px] text-[oklch(0.40_0_0)] uppercase tracking-wide">{row.label}</span>
             {row.vals.map((v, i) => (
-              <span key={i} className={`text-[10px] font-mono text-center ${
-                row.label === "Score" && i === 1 ? "text-[oklch(0.62_0.19_260)] font-bold" : "text-[oklch(0.80_0_0)]"
-              }`}>{v}</span>
+              <span key={i} className="text-[9px] font-mono text-center text-[oklch(0.80_0_0)]">{v}</span>
             ))}
           </div>
         ))}
       </div>
-      {/* Winner */}
       <div className="px-3 py-2 border-t border-[oklch(0.14_0.01_260)] flex items-center justify-center gap-1.5 bg-[oklch(0.62_0.19_260/0.04)]">
         <Target className="w-3 h-3 text-[oklch(0.62_0.19_260)]" />
-        <span className="text-[9px] text-[oklch(0.62_0.19_260)] font-medium">OpenAI tem maior potencial (Score 84)</span>
+        <span className="text-[9px] text-[oklch(0.62_0.19_260)] font-medium">Shopify: 95% ads ativos vs OpenAI: 35%</span>
       </div>
     </div>
   )
 }
 
-/* ── 5. TRENDS DASHBOARD (col-span-2) ──────────────────── */
+/* ── 5. TRENDS DASHBOARD (real data) ─────────────────────── */
 function TrendsDashboardUI() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true })
@@ -341,28 +287,25 @@ function TrendsDashboardUI() {
     { name: "FinTech", count: "22.8K", pct: 36, color: "oklch(0.55 0.12 300)" },
   ]
 
-  const topBrands = API_BRANDS.slice(0, 4).sort((a, b) => b.activeAds - a.activeAds)
+  const topByAds = [...API_BRANDS].sort((x, y) => y.activeAds - x.activeAds).slice(0, 5)
+  const topByRevenue = [...API_BRANDS].sort((x, y) => y.rev - x.rev).slice(0, 5)
 
   return (
     <div ref={ref} className="mt-4 rounded-xl overflow-hidden border border-[oklch(0.16_0.015_260)] bg-[oklch(0.06_0.008_260)]">
-      {/* KPIs */}
       <div className="grid grid-cols-4 divide-x divide-[oklch(0.10_0.008_260)] border-b border-[oklch(0.10_0.008_260)]">
         {[
-          { label: "Marcas", val: "240K+", change: "+2.3K" },
-          { label: "Ads Rastreados", val: "1.2M", change: "+48K" },
-          { label: "Paises", val: "190+", change: "" },
-          { label: "Receita Total", val: "$4.2B", change: "+$180M" },
-        ].map((kpi) => (
-          <div key={kpi.label} className="px-3 py-2.5 text-center">
+          { label: "Marcas", val: "240K+" },
+          { label: "Ads Rastreados", val: "1.2M" },
+          { label: "Paises", val: "190+" },
+          { label: "Receita Total", val: "$4.2B" },
+        ].map(kpi => (
+          <div key={kpi.label} className="px-2 py-2.5 text-center">
             <p className="text-sm font-mono font-bold text-[oklch(0.97_0_0)]">{kpi.val}</p>
             <p className="text-[7px] text-[oklch(0.35_0_0)] uppercase tracking-widest">{kpi.label}</p>
-            {kpi.change && <p className="text-[7px] text-[oklch(0.70_0.18_150)] font-mono mt-0.5">{kpi.change} este mes</p>}
           </div>
         ))}
       </div>
-      {/* Two column layout */}
       <div className="grid grid-cols-2 divide-x divide-[oklch(0.10_0.008_260)]">
-        {/* Category bars */}
         <div className="p-3 space-y-2">
           <p className="text-[8px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-2">Por Categoria</p>
           {categories.map((c, i) => (
@@ -372,29 +315,31 @@ function TrendsDashboardUI() {
                 <span className="text-[8px] font-mono text-[oklch(0.50_0_0)]">{c.count}</span>
               </div>
               <div className="h-1.5 rounded-full bg-[oklch(0.10_0.008_260)] overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={isInView ? { width: `${c.pct}%` } : {}}
-                  transition={{ duration: 1, delay: i * 0.12, ease: "easeOut" }}
-                  className="h-full rounded-full"
-                  style={{ backgroundColor: c.color }}
-                />
+                <motion.div initial={{ width: 0 }} animate={isInView ? { width: `${c.pct}%` } : {}} transition={{ duration: 1, delay: i * 0.12, ease: "easeOut" }} className="h-full rounded-full" style={{ backgroundColor: c.color }} />
               </div>
             </div>
           ))}
         </div>
-        {/* Top brands by active ads */}
         <div className="p-3">
-          <p className="text-[8px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-2">Mais Ativas</p>
-          <div className="space-y-2">
-            {topBrands.map((b, i) => (
-              <div key={b.name} className="flex items-center gap-2">
-                <span className="text-[9px] font-mono text-[oklch(0.35_0_0)] w-3">{i + 1}</span>
+          <p className="text-[8px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-2">Ranking por Ads Ativos</p>
+          <div className="space-y-1.5">
+            {topByAds.map((br, i) => (
+              <div key={br.name} className="flex items-center gap-1.5">
+                <span className="text-[8px] font-mono text-[oklch(0.30_0_0)] w-3">{i + 1}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={getFavicon(b.url) || "/placeholder.svg"} alt={b.name} className="w-4 h-4 rounded" />
-                <span className="text-[9px] text-[oklch(0.75_0_0)] flex-1">{b.name}</span>
-                <span className="text-[9px] font-mono text-[oklch(0.62_0.19_260)]">{b.activeAds}</span>
-                <span className="text-[7px] text-[oklch(0.30_0_0)]">ads</span>
+                <img src={fav(br.url) || "/placeholder.svg"} alt={br.name} className="w-3.5 h-3.5 rounded" />
+                <span className="text-[8px] text-[oklch(0.70_0_0)] flex-1 truncate">{br.name}</span>
+                <span className="text-[8px] font-mono text-[oklch(0.62_0.19_260)]">{br.activeAds.toLocaleString()}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 pt-2 border-t border-[oklch(0.10_0.008_260)]">
+            <p className="text-[8px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-2">Top Receita</p>
+            {topByRevenue.slice(0, 3).map((br, i) => (
+              <div key={br.name} className="flex items-center gap-1.5 mb-1">
+                <Flame className="w-2.5 h-2.5 text-[oklch(0.65_0.15_40)]" />
+                <span className="text-[8px] text-[oklch(0.70_0_0)] flex-1 truncate">{br.name}</span>
+                <span className="text-[8px] font-mono text-[oklch(0.75_0.15_85)]">{fmt(br.rev)}</span>
               </div>
             ))}
           </div>
@@ -404,95 +349,106 @@ function TrendsDashboardUI() {
   )
 }
 
-/* ── 6. EDITOR'S PICKS ─────────────────────────────────── */
+/* ── 6. EDITOR'S PICKS (real from /api/editor-picks) ─────── */
 function EditorPicksUI() {
-  const picks = [
-    { name: "OpenAI", url: "openai.com", cat: "AI / B2C SaaS", rev: "$53.3M", verdict: "Oportunidade Forte", score: 84 },
-    { name: "Paramount+", url: "paramountplus.com", cat: "Streaming", rev: "$99M", verdict: "Alto Potencial", score: 71 },
-    { name: "Meta Quest", url: "meta.com", cat: "VR / Hardware", rev: "$54.6M", verdict: "Nicho Emergente", score: 63 },
-  ]
+  const [tab, setTab] = useState<"yesterday" | "today">("today")
+  const pick = EDITOR_PICKS[tab]
 
   return (
     <div className="mt-4 rounded-xl overflow-hidden border border-[oklch(0.16_0.015_260)] bg-[oklch(0.06_0.008_260)]">
       <div className="flex items-center gap-2 px-3 py-2 border-b border-[oklch(0.14_0.01_260)]">
         <Star className="w-3 h-3 text-[oklch(0.75_0.15_85)]" />
-        <span className="text-[10px] font-semibold text-[oklch(0.80_0_0)]">Picks de Hoje</span>
+        <span className="text-[10px] font-semibold text-[oklch(0.80_0_0)]">Picks</span>
         <div className="ml-auto flex gap-1">
-          {["Ontem", "Hoje", "Amanha"].map((d, i) => (
-            <span key={d} className={`text-[7px] px-1.5 py-0.5 rounded-full cursor-pointer transition-colors ${i === 1 ? "bg-[oklch(0.62_0.19_260/0.15)] text-[oklch(0.62_0.19_260)] border border-[oklch(0.62_0.19_260/0.2)]" : "bg-[oklch(0.10_0.008_260)] text-[oklch(0.35_0_0)]"}`}>{d}</span>
+          {(["yesterday", "today"] as const).map(d => (
+            <button type="button" key={d} onClick={() => setTab(d)} className={`text-[7px] px-1.5 py-0.5 rounded-full transition-colors ${d === tab ? "bg-[oklch(0.62_0.19_260/0.15)] text-[oklch(0.62_0.19_260)] border border-[oklch(0.62_0.19_260/0.2)]" : "bg-[oklch(0.10_0.008_260)] text-[oklch(0.35_0_0)] border border-transparent"}`}>
+              {d === "yesterday" ? "Ontem" : "Hoje"}
+            </button>
           ))}
         </div>
       </div>
-      <div className="divide-y divide-[oklch(0.09_0.008_260)]">
-        {picks.map((p) => (
-          <div key={p.name} className="flex items-center gap-2.5 px-3 py-2.5 hover:bg-[oklch(0.62_0.19_260/0.03)] transition-colors cursor-pointer">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={getFavicon(p.url) || "/placeholder.svg"} alt={p.name} className="w-6 h-6 rounded" />
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <p className="text-[10px] font-semibold text-[oklch(0.92_0_0)]">{p.name}</p>
-                <span className="text-[7px] px-1.5 py-0.5 rounded-full bg-[oklch(0.70_0.18_150/0.12)] text-[oklch(0.70_0.18_150)] border border-[oklch(0.70_0.18_150/0.15)]">{p.verdict}</span>
-              </div>
-              <div className="flex items-center gap-2 mt-0.5">
-                <p className="text-[8px] text-[oklch(0.40_0_0)]">{p.cat}</p>
-                <span className="text-[8px] text-[oklch(0.30_0_0)]">-</span>
-                <p className="text-[8px] font-mono text-[oklch(0.55_0_0)]">{p.rev}/mo</p>
-              </div>
+      <div className="px-3 py-3">
+        <div className="flex items-start gap-2.5 mb-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={pick.logo || "/placeholder.svg"} alt={pick.name} className="w-8 h-8 rounded-lg bg-[oklch(0.10_0.01_260)]" />
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-1.5">
+              <p className="text-[11px] font-semibold text-[oklch(0.92_0_0)]">{pick.name}</p>
+              <span className="text-[7px] px-1.5 py-0.5 rounded-full bg-[oklch(0.70_0.18_150/0.12)] text-[oklch(0.70_0.18_150)] border border-[oklch(0.70_0.18_150/0.15)]">Pick do Editor</span>
             </div>
-            <div className="flex items-center gap-1">
-              <span className="text-[9px] font-bold text-[oklch(0.62_0.19_260)]">{p.score}</span>
-              <ExternalLink className="w-3 h-3 text-[oklch(0.30_0_0)]" />
-            </div>
+            <span className="text-[8px] text-[oklch(0.45_0_0)]">{pick.cat}</span>
           </div>
-        ))}
+          <div className="text-right">
+            <span className="text-[10px] font-bold text-[oklch(0.62_0.19_260)]">{pick.score}</span>
+            <p className="text-[6px] text-[oklch(0.35_0_0)]">SCORE</p>
+          </div>
+        </div>
+        <p className="text-[9px] text-[oklch(0.60_0_0)] leading-relaxed mb-2">{pick.headline}</p>
+        <div className="flex items-center gap-3 text-[8px]">
+          <span className="font-mono text-[oklch(0.70_0.15_85)]">MRR: {fmt(pick.mrr)}</span>
+          <span className="text-[oklch(0.25_0_0)]">-</span>
+          <span className="font-mono text-[oklch(0.55_0_0)]">{pick.ads} ads</span>
+          <span className="text-[oklch(0.25_0_0)]">-</span>
+          <span className="font-mono text-[oklch(0.62_0.19_260)]">Top: {pick.topRevenue}</span>
+        </div>
       </div>
     </div>
   )
 }
 
-/* ── 7. DETAILED ANALYSIS ──────────────────────────────── */
+/* ── 7. DETAILED ANALYSIS (real Sky data) ────────────────── */
 function AnalysisUI() {
-  const brand = API_BRANDS[0] // Shopify
-  const channels = [
-    { icon: Globe, label: "Google Ads", val: "186 ativos", active: true },
-    { icon: Youtube, label: "YouTube Ads", val: "43 criativos", active: true },
-    { icon: Smartphone, label: "App Store", val: "Rank #3", active: true },
-    { icon: Play, label: "Google Play", val: "Rank #7", active: true },
-  ]
+  const sky = API_BRANDS[0]
+  const detail = SKY_DETAIL
+  const totalReach = sky.reach
+  const maleP = Math.round((detail.reachByGender.male / totalReach) * 100)
+  const femaleP = Math.round((detail.reachByGender.female / totalReach) * 100)
 
   return (
     <div className="mt-4 rounded-xl overflow-hidden border border-[oklch(0.16_0.015_260)] bg-[oklch(0.06_0.008_260)]">
-      {/* Brand header */}
-      <div className="flex items-center gap-2 px-3 py-2.5 border-b border-[oklch(0.14_0.01_260)] bg-[oklch(0.08_0.01_260)]">
+      <div className="flex items-center gap-2 px-3 py-2 border-b border-[oklch(0.14_0.01_260)] bg-[oklch(0.08_0.01_260)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={getFavicon(brand.url) || "/placeholder.svg"} alt={brand.name} className="w-5 h-5 rounded" />
-        <div className="flex-1">
-          <span className="text-[10px] font-semibold text-[oklch(0.88_0_0)]">{brand.name}</span>
-          <span className="text-[8px] text-[oklch(0.40_0_0)] ml-1.5">{brand.cat}</span>
-        </div>
-        <span className="text-[10px] font-mono font-bold text-[oklch(0.92_0_0)]">{formatRevenue(brand.rev)}</span>
+        <img src={fav(sky.url) || "/placeholder.svg"} alt={sky.name} className="w-5 h-5 rounded" />
+        <div className="flex-1"><span className="text-[10px] font-semibold text-[oklch(0.88_0_0)]">{sky.name}</span><span className="text-[8px] text-[oklch(0.40_0_0)] ml-1.5">{sky.cat} - {sky.country}</span></div>
+        <span className="text-[10px] font-mono font-bold text-[oklch(0.92_0_0)]">{fmt(sky.rev)}</span>
       </div>
-      {/* Quick stats */}
-      <div className="grid grid-cols-3 divide-x divide-[oklch(0.10_0.008_260)] border-b border-[oklch(0.10_0.008_260)]">
-        {[
-          { label: "Score", val: `${brand.score}/100` },
-          { label: "Ads Ativos", val: `${brand.activeAds}` },
-          { label: "Tech", val: brand.tech },
-        ].map((s) => (
-          <div key={s.label} className="px-2.5 py-1.5 text-center">
-            <p className="text-[10px] font-mono text-[oklch(0.88_0_0)]">{s.val}</p>
-            <p className="text-[7px] text-[oklch(0.30_0_0)] uppercase tracking-wider">{s.label}</p>
+      {/* Demographics */}
+      <div className="px-3 py-2 border-b border-[oklch(0.10_0.008_260)]">
+        <p className="text-[7px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-1.5">Genero do Publico</p>
+        <div className="flex items-center gap-2">
+          <div className="flex-1 h-2 rounded-full bg-[oklch(0.10_0.008_260)] overflow-hidden flex">
+            <div className="h-full bg-[oklch(0.62_0.19_260)]" style={{ width: `${maleP}%` }} />
+            <div className="h-full bg-[oklch(0.65_0.15_340)]" style={{ width: `${femaleP}%` }} />
           </div>
-        ))}
+          <div className="flex gap-2 text-[7px]">
+            <span className="text-[oklch(0.62_0.19_260)]">{maleP}% M</span>
+            <span className="text-[oklch(0.65_0.15_340)]">{femaleP}% F</span>
+          </div>
+        </div>
       </div>
-      {/* Data channels */}
-      <div className="p-3 space-y-2">
-        {channels.map((ch) => (
-          <div key={ch.label} className="flex items-center gap-2">
-            <ch.icon className="w-3 h-3 text-[oklch(0.40_0_0)] shrink-0" />
-            <span className="text-[9px] text-[oklch(0.55_0_0)] flex-1">{ch.label}</span>
-            <span className="text-[9px] font-mono text-[oklch(0.75_0_0)]">{ch.val}</span>
-            <CheckCircle2 className="w-3 h-3 text-[oklch(0.70_0.18_150)]" />
+      {/* Age distribution */}
+      <div className="px-3 py-2 border-b border-[oklch(0.10_0.008_260)]">
+        <p className="text-[7px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-1.5">Idade</p>
+        <div className="flex items-end gap-1 h-10">
+          {Object.entries(detail.reachByAge).map(([age, val]) => {
+            const pct = Math.round((val / totalReach) * 100)
+            return (
+              <div key={age} className="flex-1 flex flex-col items-center gap-0.5">
+                <div className="w-full rounded-t bg-[oklch(0.62_0.19_260/0.6)]" style={{ height: `${Math.max(pct * 2, 4)}px` }} />
+                <span className="text-[6px] text-[oklch(0.40_0_0)]">{age}</span>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+      {/* Top landing pages */}
+      <div className="px-3 py-2">
+        <p className="text-[7px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-1.5">Top Landing Pages</p>
+        {Object.entries(detail.topLandingPages).slice(0, 3).map(([path, count]) => (
+          <div key={path} className="flex items-center gap-1.5 mb-1">
+            <Globe className="w-2.5 h-2.5 text-[oklch(0.30_0_0)]" />
+            <span className="text-[8px] text-[oklch(0.55_0_0)] flex-1 font-mono">sky.com{path}</span>
+            <span className="text-[8px] font-mono text-[oklch(0.62_0.19_260)]">{count} ads</span>
           </div>
         ))}
       </div>
@@ -500,13 +456,14 @@ function AnalysisUI() {
   )
 }
 
-/* ── 8. ALERTS ─────────────────────────────────────────── */
+/* ── 8. ALERTS (real brand activity) ─────────────────────── */
 function AlertsUI() {
   const alerts = [
-    { brand: "OpenAI", url: "openai.com", event: "12 novos criativos detectados", time: "2m", type: "new" },
-    { brand: "Shopify", url: "shopify.com", event: "MRR atualizado: +$4.2M", time: "18m", type: "update" },
-    { brand: "Disney+", url: "disneyplus.com", event: "Campanha retomada apos pausa", time: "1h", type: "resume" },
-    { brand: "Samsung", url: "samsung.com", event: "Score subiu de 55 para 61", time: "3h", type: "score" },
+    { brand: "Alibaba.com", url: "m.alibaba.com", event: `27.362 ads ativos monitorados`, time: "agora", type: "hot" },
+    { brand: "Shopify", url: "shopify.com", event: `773 de 812 ads ativos (95%)`, time: "2m", type: "new" },
+    { brand: "Samsung", url: "samsung.com", event: `100% dos ads ativos (419/419)`, time: "15m", type: "score" },
+    { brand: "Sky", url: "sky.com", event: `Reach: 1.7B pessoas - Ad spend: $174M`, time: "1h", type: "update" },
+    { brand: "OpenAI", url: "chatgpt.com", event: `MRR: $1.4M - 274 ads ativos`, time: "3h", type: "new" },
   ]
 
   return (
@@ -517,18 +474,15 @@ function AlertsUI() {
         <span className="ml-auto text-[8px] px-1.5 py-0.5 rounded-full bg-[oklch(0.62_0.19_260/0.15)] text-[oklch(0.62_0.19_260)] font-mono font-medium border border-[oklch(0.62_0.19_260/0.2)]">{alerts.length}</span>
       </div>
       <div className="divide-y divide-[oklch(0.09_0.008_260)]">
-        {alerts.map((a) => (
-          <div key={a.event} className="flex items-center gap-2.5 px-3 py-2 hover:bg-[oklch(0.62_0.19_260/0.02)] transition-colors cursor-pointer">
+        {alerts.map(a => (
+          <div key={a.event} className="flex items-center gap-2 px-3 py-2 hover:bg-[oklch(0.62_0.19_260/0.02)] transition-colors cursor-pointer">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={getFavicon(a.url) || "/placeholder.svg"} alt={a.brand} className="w-4 h-4 rounded" />
+            <img src={fav(a.url) || "/placeholder.svg"} alt={a.brand} className="w-4 h-4 rounded" />
             <div className="flex-1 min-w-0">
-              <p className="text-[9px] text-[oklch(0.80_0_0)]">
-                <span className="font-semibold">{a.brand}</span>
-                <span className="text-[oklch(0.50_0_0)]"> - {a.event}</span>
-              </p>
+              <p className="text-[9px] text-[oklch(0.80_0_0)] truncate"><span className="font-semibold">{a.brand}</span><span className="text-[oklch(0.50_0_0)]"> - {a.event}</span></p>
             </div>
             <span className="text-[7px] text-[oklch(0.30_0_0)] font-mono shrink-0">{a.time}</span>
-            <div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.62_0.19_260)] shrink-0 pulse-glow" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.62_0.19_260)] shrink-0" />
           </div>
         ))}
       </div>
@@ -536,16 +490,16 @@ function AlertsUI() {
   )
 }
 
-/* ── Features Config ───────────────────────────────────── */
+/* ── Feature Config ──────────────────────────────────────── */
 const features = [
-  { icon: Search, title: "Pesquisa de Marcas", desc: "Busque entre 240K+ marcas SaaS por nome, categoria ou pais. Dados completos de receita, MRR e gastos com ads.", span: "md:col-span-2", Visual: SearchUI },
-  { icon: ImageIcon, title: "Galeria de Criativos", desc: "Visualize anuncios ativos do Facebook/Meta com metricas de performance, filtros por formato e status.", span: "", Visual: AdsGalleryUI },
-  { icon: Brain, title: "ATLAS - IA Estrategica", desc: "Assistente com onboarding personalizado, 4 modos de operacao e insights em portugues baseados no seu perfil.", span: "", Visual: AtlasAIUI },
-  { icon: GitCompareArrows, title: "Comparacao de Marcas", desc: "Compare ate 4 marcas lado a lado com metricas de desempenho e AI Opportunity Score.", span: "", Visual: CompareUI },
-  { icon: TrendingUp, title: "Painel de Tendencias", desc: "KPIs agregados do mercado, graficos por categorias e ranking das marcas mais ativas.", span: "md:col-span-2", Visual: TrendsDashboardUI },
-  { icon: Star, title: "Escolhas do Editor", desc: "Curadoria diaria automatizada de micro-SaaS B2C com analise gerada por IA, pontos fortes e estrategias.", span: "", Visual: EditorPicksUI },
-  { icon: BarChart3, title: "Analise Detalhada", desc: "Headlines, CTAs, timeline de campanhas e dados do Google Ads, YouTube, App Store e Google Play.", span: "", Visual: AnalysisUI },
-  { icon: Bell, title: "Sistema de Alertas", desc: "Monitoramento de marcas favoritas com feed de atividades e insights de mercado em tempo real.", span: "", Visual: AlertsUI },
+  { icon: Search, title: "Pesquisa de Marcas", desc: "Busque entre 240K+ marcas SaaS por nome, categoria ou pais. Receita, MRR, reach e ads em tempo real.", span: "md:col-span-2", Visual: SearchUI },
+  { icon: ImageIcon, title: "Galeria de Criativos", desc: "Visualize anuncios do Facebook/Meta com copy real, headlines, formato e metricas de alcance.", span: "", Visual: AdsGalleryUI },
+  { icon: Brain, title: "ATLAS - IA Estrategica", desc: "Assistente com onboarding, 4 modos de operacao e insights em portugues com dados reais de cada marca.", span: "", Visual: AtlasAIUI },
+  { icon: GitCompareArrows, title: "Comparacao de Marcas", desc: "Compare ate 4 marcas lado a lado com receita, MRR, ads ativos, alcance e tecnologia.", span: "", Visual: CompareUI },
+  { icon: TrendingUp, title: "Painel de Tendencias", desc: "KPIs agregados, graficos por categorias, ranking por ads ativos e por receita.", span: "md:col-span-2", Visual: TrendsDashboardUI },
+  { icon: Star, title: "Escolhas do Editor", desc: "Curadoria diaria automatizada com analise IA - headline, MRR, ads e top revenue por marca.", span: "", Visual: EditorPicksUI },
+  { icon: BarChart3, title: "Analise Detalhada", desc: "Demographics (genero/idade), top landing pages, ad spend estimado e timeline de campanhas.", span: "", Visual: AnalysisUI },
+  { icon: Bell, title: "Sistema de Alertas", desc: "Feed de atividades em tempo real com alertas sobre ads ativos, MRR e mudancas de performance.", span: "", Visual: AlertsUI },
 ]
 
 export function BentoGrid() {
@@ -555,43 +509,25 @@ export function BentoGrid() {
   return (
     <section id="features" className="py-24 px-4">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[oklch(0.62_0.19_260/0.1)] border border-[oklch(0.62_0.19_260/0.2)] mb-6">
             <Activity className="w-3.5 h-3.5 text-[oklch(0.62_0.19_260)]" />
             <span className="text-sm text-[oklch(0.62_0.19_260)] font-medium">Funcionalidades</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[oklch(0.97_0_0)] mb-4 text-balance" style={{ fontFamily: "var(--font-sans)" }}>
-            Tudo que voce precisa para
-            <br />
-            <span className="gradient-text">dominar o mercado SaaS</span>
+            Tudo que voce precisa para<br /><span className="gradient-text">dominar o mercado SaaS</span>
           </h2>
           <p className="text-[oklch(0.55_0_0)] max-w-2xl mx-auto text-lg leading-relaxed">
-            Da descoberta a execucao. Ferramentas poderosas de inteligencia competitiva
-            que transformam dados em oportunidades reais.
+            Da descoberta a execucao. Ferramentas de inteligencia competitiva que transformam dados em oportunidades reais.
           </p>
         </motion.div>
 
-        <motion.div
-          ref={ref}
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4"
-        >
-          {features.map((feature) => {
+        <motion.div ref={ref} variants={containerV} initial="hidden" animate={isInView ? "visible" : "hidden"} className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {features.map(feature => {
             const Icon = feature.icon
             const Visual = feature.Visual
             return (
-              <motion.div
-                key={feature.title}
-                variants={itemVariants}
-                className={`group relative p-5 rounded-2xl bg-[oklch(0.09_0.012_260)] border border-[oklch(0.16_0.015_260)] hover:border-[oklch(0.62_0.19_260/0.3)] transition-all duration-300 overflow-hidden ${feature.span}`}
-              >
+              <motion.div key={feature.title} variants={itemV} className={`group relative p-5 rounded-2xl bg-[oklch(0.09_0.012_260)] border border-[oklch(0.16_0.015_260)] hover:border-[oklch(0.62_0.19_260/0.3)] transition-all duration-300 overflow-hidden ${feature.span}`}>
                 <div className="absolute inset-0 bg-[oklch(0.62_0.19_260/0.02)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-3">
