@@ -216,6 +216,20 @@
   background-clip: text;
 }
 
+/* Platform logos marquee animation */
+@keyframes marquee-platforms {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-platforms {
+  animation: marquee-platforms 25s linear infinite;
+}
+
+.animate-marquee-platforms:hover {
+  animation-play-state: paused;
+}
+
 .pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
 }

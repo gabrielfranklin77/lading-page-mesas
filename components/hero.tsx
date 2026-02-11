@@ -302,21 +302,25 @@ export function Hero() {
           <p className="text-sm uppercase tracking-[0.2em] font-medium text-[oklch(0.62_0.19_260)]">
             Dados integrados das maiores plataformas
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 mt-2 max-w-4xl mx-auto">
-            {platforms.map((platform) => (
-              <div
-                key={platform.name}
-                className="group flex items-center justify-center"
-              >
-                <Image
-                  src={platform.logo || "/placeholder.svg"}
-                  alt={platform.name}
-                  width={200}
-                  height={56}
-                  className="h-12 sm:h-16 w-auto object-contain opacity-40 group-hover:opacity-90 transition-opacity duration-300"
-                />
-              </div>
-            ))}
+          <div className="w-full max-w-6xl mx-auto overflow-hidden mt-4 relative">
+            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[oklch(0.07_0.01_260)] to-transparent z-10" />
+            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[oklch(0.07_0.01_260)] to-transparent z-10" />
+            <div className="flex gap-16 animate-marquee-platforms">
+              {[...platforms, ...platforms].map((platform, index) => (
+                <div
+                  key={`${platform.name}-${index}`}
+                  className="group flex items-center justify-center flex-shrink-0"
+                >
+                  <Image
+                    src={platform.logo || "/placeholder.svg"}
+                    alt={platform.name}
+                    width={160}
+                    height={48}
+                    className="h-12 w-auto object-contain opacity-40 group-hover:opacity-90 transition-opacity duration-300"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
 
