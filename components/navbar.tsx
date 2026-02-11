@@ -4,6 +4,7 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
 
 const navItems = [
   { label: "Funcionalidades", href: "#features" },
@@ -25,13 +26,15 @@ export function Navbar() {
     >
       <nav className="relative flex items-center justify-between px-5 py-3 rounded-full bg-[oklch(0.08_0.01_260/0.8)] backdrop-blur-xl border border-[oklch(0.20_0.015_260)]">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[oklch(0.62_0.19_260)] flex items-center justify-center">
-            <span className="text-[oklch(0.98_0_0)] font-bold text-sm">M</span>
-          </div>
-          <span className="font-bold text-[oklch(0.97_0_0)] text-lg tracking-tight hidden sm:block">
-            My<span className="text-[oklch(0.62_0.19_260)]">SAAS</span>
-          </span>
+        <a href="#" className="flex items-center">
+          <Image
+            src="/logos/mysaas.png"
+            alt="MySAAS"
+            width={120}
+            height={34}
+            className="h-8 w-auto object-contain"
+            priority
+          />
         </a>
 
         {/* Desktop Nav Items */}
