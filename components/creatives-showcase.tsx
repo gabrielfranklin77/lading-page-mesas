@@ -42,7 +42,7 @@ const brands = [
     reach: 386421696,
     mrr: "$5.2M",
     revenue: "$43.8M",
-    categoryLabel: "Health Fitness",
+    categoryLabel: "Saúde e Fitness",
     categoryColor: "#ef4444",
     socialIcons: ["meta"],
     favicon: null,
@@ -66,7 +66,7 @@ const brands = [
     reach: 764561587,
     mrr: "$33.4M",
     revenue: "$114.6M",
-    categoryLabel: "Health Fitness",
+    categoryLabel: "Saúde e Fitness",
     categoryColor: "#ef4444",
     socialIcons: ["meta", "x", "linkedin"],
     favicon: "/brand-logos/medexpress.png",
@@ -90,7 +90,7 @@ const brands = [
     reach: 472181796,
     mrr: "$31.5M",
     revenue: "$52.6M",
-    categoryLabel: "Health Fitness",
+    categoryLabel: "Saúde e Fitness",
     categoryColor: "#ef4444",
     socialIcons: ["meta"],
     favicon: null,
@@ -138,7 +138,7 @@ const brands = [
     reach: 1629450555,
     mrr: "$8.9M",
     revenue: "$180.2M",
-    categoryLabel: "B2B Marketplace",
+    categoryLabel: "Marketplace B2B",
     categoryColor: "#f97316",
     socialIcons: ["meta"],
     favicon: "/brand-logos/alibaba.png",
@@ -226,10 +226,21 @@ function BrandCard({ brand }: { brand: (typeof brands)[0] }) {
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-3">
             <div
-              className="w-12 h-12 rounded-xl flex items-center justify-center text-sm font-bold text-[oklch(0.97_0_0)]"
+              className="w-12 h-12 rounded-xl flex items-center justify-center text-sm font-bold text-[oklch(0.97_0_0)] relative overflow-hidden"
               style={{ backgroundColor: brand.color }}
             >
-              {brand.initials}
+              {brand.favicon ? (
+                <Image
+                  src={brand.favicon || "/placeholder.svg"}
+                  alt={brand.name}
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-cover"
+                  unoptimized
+                />
+              ) : (
+                brand.initials
+              )}
             </div>
             <div>
               <h3 className="font-bold text-[oklch(0.95_0_0)] text-base">{brand.name}</h3>
@@ -337,7 +348,7 @@ function BrandCard({ brand }: { brand: (typeof brands)[0] }) {
 
       {/* MRR & Active/Inactive */}
       <div className="mx-4 mt-3 flex items-center justify-between">
-        <span className="text-xs text-[oklch(0.40_0_0)] uppercase tracking-wider">Est. MRR</span>
+        <span className="text-xs text-[oklch(0.40_0_0)] uppercase tracking-wider">MRR</span>
         <span className="text-sm font-bold text-[oklch(0.55_0.2_145)]">{brand.mrr}</span>
       </div>
       <div className="mx-4 mt-1 mb-4">
