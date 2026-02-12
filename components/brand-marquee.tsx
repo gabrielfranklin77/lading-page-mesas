@@ -11,14 +11,13 @@ import {
   Sparkles,
 } from "lucide-react"
 
-/* Deterministic number formatter - NEVER use .toLocaleString() */
+/* Pure string formatter - no locale dependency, no hydration mismatch */
 function fmt(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`
   return String(n)
 }
 
-/* Curated brands with real API data */
 const ROW_A = [
   { name: "Shopify", url: "shopify.com", category: "E-commerce Platform", mrr: "$99.0M", reach: "735.6M", adsCount: 812, activeAds: 773, technology: "React", country: "US", score: 92 },
   { name: "OpenAI", url: "openai.com", category: "AI / LLM", mrr: "$53.3M", reach: "357.2M", adsCount: 774, activeAds: 274, technology: "Next.js", country: "US", score: 95 },
@@ -52,27 +51,16 @@ type Brand = (typeof ROW_A)[number]
 function BrandCard({ brand }: { brand: Brand }) {
   const adRatio = brand.activeAds / Math.max(brand.adsCount, 1)
   const adColor =
-    adRatio > 0.5
-      ? "oklch(0.70 0.18 150)"
-      : adRatio > 0.2
-        ? "oklch(0.70 0.15 85)"
-        : "oklch(0.55 0 0)"
-
+    adRatio > 0.5 ? "#4ade80" : adRatio > 0.2 ? "#eab308" : "#737373"
   const scoreColor =
-    brand.score >= 90
-      ? "oklch(0.70 0.18 150)"
-      : brand.score >= 80
-        ? "oklch(0.62 0.19 260)"
-        : "oklch(0.70 0.15 85)"
+    brand.score >= 90 ? "#4ade80" : brand.score >= 80 ? "#6d7cf5" : "#eab308"
 
-  /* pre-compute formatted strings so SSR and client always match */
   const activeStr = fmt(brand.activeAds)
   const totalStr = fmt(brand.adsCount)
   const pctStr = `${Math.round(adRatio * 100)}%`
 
   return (
     <div className="group relative flex-shrink-0 w-[320px] p-4 rounded-xl bg-[oklch(0.09_0.012_260)] border border-[oklch(0.16_0.015_260)] hover:border-[oklch(0.62_0.19_260/0.4)] transition-all duration-300 hover:scale-[1.02] cursor-pointer">
-      {/* Header */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,11 +78,10 @@ function BrandCard({ brand }: { brand: Brand }) {
             <p className="text-xs text-[oklch(0.45_0_0)]">{brand.category}</p>
           </div>
         </div>
-
         <div className="flex flex-col items-center shrink-0">
           <div
             className="relative w-10 h-10 rounded-full flex items-center justify-center"
-            style={{ background: `conic-gradient(${scoreColor} ${brand.score * 3.6}deg, oklch(0.15 0.01 260) 0deg)` }}
+            style={{ background: `conic-gradient(${scoreColor} ${brand.score * 3.6}deg, #1a1a2e 0deg)` }}
           >
             <div className="w-7 h-7 rounded-full bg-[oklch(0.09_0.012_260)] flex items-center justify-center">
               <span className="text-[10px] font-bold font-mono" style={{ color: scoreColor }}>{brand.score}</span>
@@ -104,7 +91,6 @@ function BrandCard({ brand }: { brand: Brand }) {
         </div>
       </div>
 
-      {/* Metrics */}
       <div className="grid grid-cols-2 gap-3 mb-3">
         <div className="px-2.5 py-2 rounded-lg bg-[oklch(0.07_0.008_260)] border border-[oklch(0.13_0.01_260)]">
           <p className="text-[9px] text-[oklch(0.40_0_0)] uppercase tracking-wider mb-0.5">Receita Est.</p>
@@ -116,7 +102,6 @@ function BrandCard({ brand }: { brand: Brand }) {
         </div>
       </div>
 
-      {/* Ads bar */}
       <div className="mb-3">
         <div className="flex items-center justify-between mb-1">
           <p className="text-[10px] text-[oklch(0.40_0_0)] flex items-center gap-1">
@@ -133,7 +118,6 @@ function BrandCard({ brand }: { brand: Brand }) {
         </div>
       </div>
 
-      {/* Footer */}
       <div className="flex items-center justify-between pt-3 border-t border-[oklch(0.14_0.01_260)]">
         <div className="flex items-center gap-1.5">
           <span className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] bg-[oklch(0.62_0.19_260/0.1)] text-[oklch(0.62_0.19_260)] border border-[oklch(0.62_0.19_260/0.2)]">
@@ -170,7 +154,6 @@ export function SaaSDiscoveryMarquee() {
         </p>
         <Sparkles className="w-4 h-4 text-[oklch(0.62_0.19_260)]" />
       </div>
-
       <div className="space-y-4">
         {ALL_ROWS.map((row, ri) => (
           <div key={ri} className="relative">
@@ -179,7 +162,7 @@ export function SaaSDiscoveryMarquee() {
             <motion.div
               className="flex gap-4"
               animate={{ x: ri === 0 ? [0, -3400] : [-3400, 0] }}
-              transition={{ x: { repeat: Number.POSITIVE_INFINITY, repeatType: "loop", duration: ri === 0 ? 80 : 90, ease: "linear" } }}
+              transition={{ x: { repeat: Infinity, repeatType: "loop", duration: ri === 0 ? 80 : 90, ease: "linear" } }}
             >
               {[...row, ...row, ...row].map((brand, i) => (
                 <BrandCard key={`${brand.name}-${ri}-${i}`} brand={brand} />

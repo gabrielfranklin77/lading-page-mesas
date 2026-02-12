@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion"
 import { useRef, useEffect, useState } from "react"
 import { ArrowRight, Search, TrendingUp, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { SaaSDiscoveryMarquee } from "@/components/saas-discovery-marquee"
+import { SaaSDiscoveryMarquee } from "@/components/brand-marquee"
 import Image from "next/image"
 
 const platforms = [
