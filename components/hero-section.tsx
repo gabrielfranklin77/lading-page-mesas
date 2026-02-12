@@ -37,6 +37,12 @@ const textRevealVariants = {
   }),
 }
 
+function fmt(n: number): string {
+  if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`
+  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`
+  return String(n)
+}
+
 function AnimatedCounter({ target, suffix = "" }: { target: number; suffix: string }) {
   const [count, setCount] = useState(0)
   const ref = useRef(null)
@@ -62,7 +68,7 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix: stri
 
   return (
     <span ref={ref} className="tabular-nums">
-      {new Intl.NumberFormat("pt-BR").format(count)}
+      {fmt(count)}
       {suffix}
     </span>
   )
@@ -116,14 +122,9 @@ function LiveSearchDemo() {
 export function Hero() {
   return (
     <section className="relative flex flex-col items-center justify-center px-4 pt-28 pb-0 overflow-hidden">
-      {/* Background */}
       <div className="absolute inset-0 bg-[oklch(0.07_0.01_260)] pointer-events-none" />
-
-      {/* Radial blue glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-[oklch(0.62_0.19_260/0.06)] rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-[oklch(0.62_0.19_260/0.08)] rounded-full blur-2xl pointer-events-none" />
-
-      {/* Grid pattern overlay */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -134,7 +135,6 @@ export function Hero() {
       />
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
-        {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -147,7 +147,6 @@ export function Hero() {
           </span>
         </motion.div>
 
-        {/* Headline */}
         <h1
           className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-[oklch(0.97_0_0)] mb-6"
           style={{ fontFamily: "var(--font-manrope), sans-serif" }}
@@ -187,7 +186,6 @@ export function Hero() {
           </span>
         </h1>
 
-        {/* Subheadline */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -200,7 +198,6 @@ export function Hero() {
           validadas pela nossa IA estrategica.
         </motion.p>
 
-        {/* CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -223,7 +220,6 @@ export function Hero() {
           </Button>
         </motion.div>
 
-        {/* Stats Row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -251,7 +247,6 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Social Proof */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -268,7 +263,7 @@ export function Hero() {
                 className="relative"
               >
                 <img
-                  src={avatar || "/placeholder.svg"}
+                  src={avatar}
                   alt=""
                   className="w-10 h-10 rounded-full border-2 border-[oklch(0.07_0.01_260)] object-cover"
                 />
@@ -282,7 +277,6 @@ export function Hero() {
           </p>
         </motion.div>
 
-        {/* Dados integrados das maiores plataformas */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -312,7 +306,7 @@ export function Hero() {
                   className="group flex items-center justify-center flex-shrink-0"
                 >
                   <Image
-                    src={platform.logo || "/placeholder.svg"}
+                    src={platform.logo}
                     alt={platform.name}
                     width={160}
                     height={48}
@@ -324,11 +318,9 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Live search demo */}
         <LiveSearchDemo />
       </div>
 
-      {/* SaaS Discovery Marquee - like Proven SaaS */}
       <div className="relative z-10 w-full mt-12">
         <SaaSDiscoveryMarquee />
       </div>

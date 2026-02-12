@@ -1,6 +1,6 @@
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { Navbar } from "@/components/navbar"
-import { Hero } from "@/components/hero"
+import { Hero } from "@/components/hero-section"
 import { StatsBar } from "@/components/stats-bar"
 import { CreativesShowcase } from "@/components/creatives-showcase"
 import { BentoGrid } from "@/components/features-grid"
