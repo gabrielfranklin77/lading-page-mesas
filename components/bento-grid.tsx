@@ -90,7 +90,7 @@ function SearchUI() {
       {brands.map((b, i) => {
         const health = adHealth(b.activeAds, b.ads)
         return (
-          <motion.div key={b.name} animate={{ backgroundColor: i === hl ? "oklch(0.62 0.19 260 / 0.06)" : "transparent" }}
+          <motion.div key={b.name} animate={{ backgroundColor: i === hl ? "oklch(0.62 0.19 260 / 0.06)" : "oklch(0.62 0.19 260 / 0)" }}
             className="grid grid-cols-[1fr_72px_72px_48px] items-center px-4 py-2 border-b border-[oklch(0.09_0.008_260)] last:border-b-0 cursor-pointer hover:bg-[oklch(0.62_0.19_260/0.03)] transition-colors">
             <div className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
