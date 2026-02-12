@@ -176,57 +176,98 @@ function AtlasAIUI() {
   const [phase, setPhase] = useState(0)
   useEffect(() => {
     const t1 = setTimeout(() => setPhase(1), 600)
-    const t2 = setTimeout(() => setPhase(2), 1800)
-    const t3 = setTimeout(() => setPhase(3), 3400)
-    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3) }
+    const t2 = setTimeout(() => setPhase(2), 2200)
+    const t3 = setTimeout(() => setPhase(3), 4200)
+    const t4 = setTimeout(() => setPhase(4), 6000)
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4) }
   }, [])
 
   return (
-    <div className="mt-4 rounded-xl overflow-hidden border border-[oklch(0.16_0.015_260)] bg-[oklch(0.06_0.008_260)]">
-      <div className="flex items-center gap-2 px-3 py-2 border-b border-[oklch(0.14_0.01_260)]">
-        <div className="w-5 h-5 rounded-full bg-[oklch(0.62_0.19_260/0.2)] flex items-center justify-center">
-          <Brain className="w-3 h-3 text-[oklch(0.62_0.19_260)]" />
+    <div className="mt-4 rounded-xl overflow-hidden border border-[oklch(0.16_0.015_260)] bg-gradient-to-br from-[oklch(0.08_0.02_260)] to-[oklch(0.06_0.008_260)] shadow-[0_0_40px_-12px_oklch(0.62_0.19_260/0.15)]">
+      <div className="flex items-center gap-2.5 px-3 py-2.5 border-b border-[oklch(0.14_0.01_260)] bg-[oklch(0.05_0.008_260)]">
+        <div className="relative w-6 h-6 rounded-lg bg-gradient-to-br from-[oklch(0.62_0.19_260)] to-[oklch(0.55_0.22_240)] flex items-center justify-center shadow-lg shadow-[oklch(0.62_0.19_260/0.3)]">
+          <Brain className="w-3.5 h-3.5 text-[oklch(0.97_0_0)]" />
+          <div className="absolute -inset-1 bg-[oklch(0.62_0.19_260)] rounded-lg blur-md opacity-30 animate-pulse" />
         </div>
-        <span className="text-[10px] font-semibold text-[oklch(0.80_0_0)]">ATLAS</span>
-        <span className="text-[7px] px-1.5 py-0.5 rounded-full bg-[oklch(0.62_0.19_260/0.1)] text-[oklch(0.62_0.19_260)] border border-[oklch(0.62_0.19_260/0.2)]">Modo Estrategico</span>
-        <div className="ml-auto flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.70_0.18_150)]" /><span className="text-[7px] text-[oklch(0.70_0.18_150)]">Online</span></div>
+        <div className="flex-1">
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-bold text-[oklch(0.92_0_0)] tracking-tight">ATLAS</span>
+            <span className="text-[7px] px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[oklch(0.62_0.19_260/0.15)] to-[oklch(0.75_0.15_220/0.15)] text-[oklch(0.62_0.19_260)] border border-[oklch(0.62_0.19_260/0.3)] font-medium">IA Estratégica</span>
+          </div>
+          <p className="text-[7px] text-[oklch(0.45_0_0)] mt-0.5">Análise competitiva em tempo real</p>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="relative">
+            <div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.70_0.18_150)]" />
+            <div className="absolute inset-0 w-1.5 h-1.5 rounded-full bg-[oklch(0.70_0.18_150)] animate-ping" />
+          </div>
+          <span className="text-[7px] text-[oklch(0.70_0.18_150)] font-medium">Online</span>
+        </div>
       </div>
-      <div className="p-3 space-y-2.5 min-h-[100px]">
+      <div className="p-3 space-y-2.5 min-h-[120px]">
         {phase >= 1 && (
-          <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex justify-end">
-            <div className="max-w-[80%] px-3 py-2 rounded-xl rounded-br-sm bg-[oklch(0.62_0.19_260/0.12)] border border-[oklch(0.62_0.19_260/0.15)] text-[9px] text-[oklch(0.88_0_0)] leading-relaxed">
+          <motion.div 
+            initial={{ opacity: 0, y: 8, scale: 0.95 }} 
+            animate={{ opacity: 1, y: 0, scale: 1 }} 
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="flex justify-end"
+          >
+            <div className="max-w-[85%] px-3 py-2 rounded-xl rounded-br-sm bg-gradient-to-br from-[oklch(0.62_0.19_260/0.12)] to-[oklch(0.55_0.22_240/0.08)] border border-[oklch(0.62_0.19_260/0.2)] text-[9px] text-[oklch(0.92_0_0)] leading-relaxed font-medium shadow-sm">
               Analise a Sky como oportunidade
             </div>
           </motion.div>
         )}
         {phase >= 2 && (
-          <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex justify-start">
-            <div className="max-w-[90%] px-3 py-2 rounded-xl rounded-bl-sm bg-[oklch(0.10_0.01_260)] border border-[oklch(0.16_0.015_260)] text-[9px] text-[oklch(0.70_0_0)] leading-relaxed">
-              <p className="font-semibold text-[oklch(0.62_0.19_260)] mb-1">Sky - Receita: $261.6M</p>
-              3.956 ads rastreados (313 ativos). Reach de 1.7B. Publico: 58% masculino, 42% feminino. Maior faixa: 25-34 anos (27%).
+          <motion.div 
+            initial={{ opacity: 0, y: 8 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="flex justify-start"
+          >
+            <div className="max-w-[92%] px-3 py-2.5 rounded-xl rounded-bl-sm bg-[oklch(0.09_0.012_260)] border border-[oklch(0.16_0.015_260)] text-[9px] text-[oklch(0.75_0_0)] leading-relaxed shadow-sm">
+              <div className="flex items-center gap-2 mb-1.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={fav("sky.com") || "/placeholder.svg"} alt="Sky" className="w-4 h-4 rounded" />
+                <p className="font-bold text-[oklch(0.62_0.19_260)] text-[10px]">Sky</p>
+                <span className="text-[7px] text-[oklch(0.40_0_0)]">•</span>
+                <span className="text-[8px] font-mono text-[oklch(0.70_0.15_85)]">$261.6M</span>
+              </div>
+              <p className="text-[8px] leading-relaxed">3.956 ads rastreados <span className="text-[oklch(0.70_0.18_150)]">(313 ativos)</span>. Reach de <span className="font-semibold text-[oklch(0.88_0_0)]">1.7B</span>. Público: 58% masculino, 42% feminino. Maior faixa: 25-34 anos (27%).</p>
             </div>
           </motion.div>
         )}
         {phase >= 3 && (
-          <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex justify-start">
-            <div className="max-w-[90%] px-3 py-2 rounded-xl rounded-bl-sm bg-[oklch(0.10_0.01_260)] border border-[oklch(0.62_0.19_260/0.12)] text-[9px] text-[oklch(0.70_0_0)] leading-relaxed">
-              <p className="font-semibold text-[oklch(0.75_0.15_85)] mb-1">Analise IA</p>
-              Heavy competition, complex partnerships needed. Score: 2/100. Foque em nichos verticais como broadband bundles.
+          <motion.div 
+            initial={{ opacity: 0, y: 8 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="flex justify-start"
+          >
+            <div className="max-w-[92%] px-3 py-2.5 rounded-xl rounded-bl-sm bg-gradient-to-br from-[oklch(0.09_0.012_260)] to-[oklch(0.08_0.01_240)] border border-[oklch(0.62_0.19_260/0.2)] text-[9px] text-[oklch(0.75_0_0)] leading-relaxed shadow-md">
+              <div className="flex items-center gap-1.5 mb-1.5">
+                <Zap className="w-3 h-3 text-[oklch(0.75_0.15_85)]" />
+                <p className="font-bold text-[oklch(0.75_0.15_85)] text-[10px]">Análise Estratégica</p>
+              </div>
+              <p className="text-[8.5px] leading-relaxed mb-2">Alta competição, parcerias complexas necessárias. <span className="px-1.5 py-0.5 rounded bg-[oklch(0.55_0.08_60/0.15)] text-[oklch(0.65_0.12_60)] font-mono font-bold text-[8px]">Score: 2/100</span></p>
+              <div className="flex items-start gap-1.5 px-2 py-1.5 rounded-lg bg-[oklch(0.62_0.19_260/0.08)] border border-[oklch(0.62_0.19_260/0.15)]">
+                <Target className="w-3 h-3 text-[oklch(0.62_0.19_260)] flex-shrink-0 mt-0.5" />
+                <p className="text-[8px] text-[oklch(0.85_0_0)] leading-relaxed"><span className="font-semibold text-[oklch(0.62_0.19_260)]">Recomendação:</span> Foque em nichos verticais como broadband bundles com ofertas exclusivas regionais.</p>
+              </div>
             </div>
           </motion.div>
         )}
-        {phase < 2 && (
-          <div className="flex gap-1 px-1">
+        {phase < 3 && (
+          <div className="flex gap-1.5 px-2">
             <div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.62_0.19_260)] animate-pulse" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.62_0.19_260)] animate-pulse" style={{ animationDelay: "0.15s" }} />
-            <div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.62_0.19_260)] animate-pulse" style={{ animationDelay: "0.3s" }} />
+            <div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.62_0.19_260)] animate-pulse" style={{ animationDelay: "0.2s" }} />
+            <div className="w-1.5 h-1.5 rounded-full bg-[oklch(0.62_0.19_260)] animate-pulse" style={{ animationDelay: "0.4s" }} />
           </div>
         )}
       </div>
-      <div className="flex items-center gap-2 px-3 py-2 border-t border-[oklch(0.14_0.01_260)]">
-        <MessageSquare className="w-3 h-3 text-[oklch(0.30_0_0)]" />
-        <span className="text-[9px] text-[oklch(0.30_0_0)]">Pergunte ao ATLAS sobre qualquer SaaS...</span>
-        <div className="ml-auto"><ArrowUpRight className="w-3 h-3 text-[oklch(0.62_0.19_260)]" /></div>
+      <div className="flex items-center gap-2 px-3 py-2.5 border-t border-[oklch(0.14_0.01_260)] bg-[oklch(0.05_0.008_260)] hover:bg-[oklch(0.06_0.01_260)] transition-colors cursor-pointer group">
+        <MessageSquare className="w-3.5 h-3.5 text-[oklch(0.40_0_0)] group-hover:text-[oklch(0.62_0.19_260)] transition-colors" />
+        <span className="text-[9px] text-[oklch(0.45_0_0)] group-hover:text-[oklch(0.75_0_0)] transition-colors flex-1">Pergunte ao ATLAS sobre qualquer SaaS...</span>
+        <ArrowUpRight className="w-3.5 h-3.5 text-[oklch(0.62_0.19_260)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
       </div>
     </div>
   )
