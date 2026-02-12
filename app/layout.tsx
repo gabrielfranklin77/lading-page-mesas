@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Manrope, Inter } from "next/font/google"
-import "./styles.css"
+import "./globals.css"
 
 const fontSans = Manrope({
   subsets: ["latin"],
