@@ -54,6 +54,11 @@ function fmtReach(n: number) {
   if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`
   return `${n}`
 }
+function fmtPlain(n: number) {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
+  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`
+  return String(n)
+}
 function fav(url: string) { return `https://www.google.com/s2/favicons?domain=${url}&sz=64` }
 function adHealth(active: number, total: number) { return total > 0 ? Math.round((active / total) * 100) : 0 }
 
@@ -90,8 +95,9 @@ function SearchUI() {
       {brands.map((b, i) => {
         const health = adHealth(b.activeAds, b.ads)
         return (
-          <motion.div key={b.name} animate={{ backgroundColor: i === hl ? "rgba(99, 102, 241, 0.06)" : "rgba(99, 102, 241, 0)" }}
-            className="grid grid-cols-[1fr_72px_72px_48px] items-center px-4 py-2 border-b border-[oklch(0.09_0.008_260)] last:border-b-0 cursor-pointer hover:bg-[oklch(0.62_0.19_260/0.03)] transition-colors">
+          <div key={b.name}
+            className="grid grid-cols-[1fr_72px_72px_48px] items-center px-4 py-2 border-b border-[oklch(0.09_0.008_260)] last:border-b-0 cursor-pointer hover:bg-[oklch(0.62_0.19_260/0.03)] transition-colors"
+            style={{ backgroundColor: i === hl ? "rgba(99, 102, 241, 0.06)" : undefined }}>
             <div className="flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={fav(b.url) || "/placeholder.svg"} alt={b.name} className="w-5 h-5 rounded" />
@@ -110,7 +116,7 @@ function SearchUI() {
               <span className={`text-[9px] font-mono ${health > 50 ? "text-[oklch(0.70_0.18_150)]" : health > 20 ? "text-[oklch(0.65_0.12_85)]" : "text-[oklch(0.50_0_0)]"}`}>{b.activeAds}</span>
               <span className="text-[7px] text-[oklch(0.25_0_0)]">/{b.ads}</span>
             </div>
-          </motion.div>
+          </div>
         )
       })}
     </div>
@@ -171,7 +177,7 @@ function AdsGalleryUI() {
   )
 }
 
-/* ── 3. ATLAS AI (real Shopify analysis) ─────────────────── */
+/* ── 3. ATLAS AI ─────────────────────────────────────────── */
 function AtlasAIUI() {
   const [phase, setPhase] = useState(0)
   useEffect(() => {
@@ -192,9 +198,9 @@ function AtlasAIUI() {
         <div className="flex-1">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold text-[oklch(0.92_0_0)] tracking-tight">ATLAS</span>
-            <span className="text-[7px] px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[oklch(0.62_0.19_260/0.15)] to-[oklch(0.75_0.15_220/0.15)] text-[oklch(0.62_0.19_260)] border border-[oklch(0.62_0.19_260/0.3)] font-medium">IA Estratégica</span>
+            <span className="text-[7px] px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[oklch(0.62_0.19_260/0.15)] to-[oklch(0.75_0.15_220/0.15)] text-[oklch(0.62_0.19_260)] border border-[oklch(0.62_0.19_260/0.3)] font-medium">{"IA Estrat\u00e9gica"}</span>
           </div>
-          <p className="text-[7px] text-[oklch(0.45_0_0)] mt-0.5">Análise competitiva em tempo real</p>
+          <p className="text-[7px] text-[oklch(0.45_0_0)] mt-0.5">{"An\u00e1lise competitiva em tempo real"}</p>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="relative">
@@ -206,9 +212,9 @@ function AtlasAIUI() {
       </div>
       <div className="p-3 space-y-2.5 min-h-[120px]">
         {phase >= 1 && (
-          <motion.div 
-            initial={{ opacity: 0, y: 8, scale: 0.95 }} 
-            animate={{ opacity: 1, y: 0, scale: 1 }} 
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="flex justify-end"
           >
@@ -218,9 +224,9 @@ function AtlasAIUI() {
           </motion.div>
         )}
         {phase >= 2 && (
-          <motion.div 
-            initial={{ opacity: 0, y: 8 }} 
-            animate={{ opacity: 1, y: 0 }} 
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="flex justify-start"
           >
@@ -229,29 +235,29 @@ function AtlasAIUI() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={fav("sky.com") || "/placeholder.svg"} alt="Sky" className="w-4 h-4 rounded" />
                 <p className="font-bold text-[oklch(0.62_0.19_260)] text-[10px]">Sky</p>
-                <span className="text-[7px] text-[oklch(0.40_0_0)]">•</span>
+                <span className="text-[7px] text-[oklch(0.40_0_0)]">{"•"}</span>
                 <span className="text-[8px] font-mono text-[oklch(0.70_0.15_85)]">$261.6M</span>
               </div>
-              <p className="text-[8px] leading-relaxed">3.956 ads rastreados <span className="text-[oklch(0.70_0.18_150)]">(313 ativos)</span>. Reach de <span className="font-semibold text-[oklch(0.88_0_0)]">1.7B</span>. Público: 58% masculino, 42% feminino. Maior faixa: 25-34 anos (27%).</p>
+              <p className="text-[8px] leading-relaxed">{"3.956 ads rastreados "}<span className="text-[oklch(0.70_0.18_150)]">(313 ativos)</span>{". Reach de "}<span className="font-semibold text-[oklch(0.88_0_0)]">1.7B</span>{". P\u00fablico: 58% masculino, 42% feminino. Maior faixa: 25-34 anos (27%)."}</p>
             </div>
           </motion.div>
         )}
         {phase >= 3 && (
-          <motion.div 
-            initial={{ opacity: 0, y: 8 }} 
-            animate={{ opacity: 1, y: 0 }} 
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="flex justify-start"
           >
             <div className="max-w-[92%] px-3 py-2.5 rounded-xl rounded-bl-sm bg-gradient-to-br from-[oklch(0.09_0.012_260)] to-[oklch(0.08_0.01_240)] border border-[oklch(0.62_0.19_260/0.2)] text-[9px] text-[oklch(0.75_0_0)] leading-relaxed shadow-md">
               <div className="flex items-center gap-1.5 mb-1.5">
                 <Zap className="w-3 h-3 text-[oklch(0.75_0.15_85)]" />
-                <p className="font-bold text-[oklch(0.75_0.15_85)] text-[10px]">Análise Estratégica</p>
+                <p className="font-bold text-[oklch(0.75_0.15_85)] text-[10px]">{"An\u00e1lise Estrat\u00e9gica"}</p>
               </div>
-              <p className="text-[8.5px] leading-relaxed mb-2">Alta competição, parcerias complexas necessárias. <span className="px-1.5 py-0.5 rounded bg-[oklch(0.55_0.08_60/0.15)] text-[oklch(0.65_0.12_60)] font-mono font-bold text-[8px]">Score: 2/100</span></p>
+              <p className="text-[8.5px] leading-relaxed mb-2">{"Alta competi\u00e7\u00e3o, parcerias complexas necess\u00e1rias. "}<span className="px-1.5 py-0.5 rounded bg-[oklch(0.55_0.08_60/0.15)] text-[oklch(0.65_0.12_60)] font-mono font-bold text-[8px]">Score: 2/100</span></p>
               <div className="flex items-start gap-1.5 px-2 py-1.5 rounded-lg bg-[oklch(0.62_0.19_260/0.08)] border border-[oklch(0.62_0.19_260/0.15)]">
                 <Target className="w-3 h-3 text-[oklch(0.62_0.19_260)] flex-shrink-0 mt-0.5" />
-                <p className="text-[8px] text-[oklch(0.85_0_0)] leading-relaxed"><span className="font-semibold text-[oklch(0.62_0.19_260)]">Recomendação:</span> Foque em nichos verticais como broadband bundles com ofertas exclusivas regionais.</p>
+                <p className="text-[8px] text-[oklch(0.85_0_0)] leading-relaxed"><span className="font-semibold text-[oklch(0.62_0.19_260)]">{"Recomenda\u00e7\u00e3o:"}</span>{" Foque em nichos verticais como broadband bundles com ofertas exclusivas regionais."}</p>
               </div>
             </div>
           </motion.div>
@@ -321,11 +327,11 @@ function TrendsDashboardUI() {
   const isInView = useInView(ref, { once: true })
 
   const categories = [
-    { name: "B2C SaaS", count: "89.2K", pct: 88, color: "oklch(0.62 0.19 260)" },
-    { name: "Content & Media", count: "45.1K", pct: 72, color: "oklch(0.70 0.15 200)" },
-    { name: "E-commerce", count: "38.7K", pct: 62, color: "oklch(0.65 0.12 85)" },
-    { name: "B2B SaaS", count: "31.4K", pct: 50, color: "oklch(0.60 0.15 140)" },
-    { name: "FinTech", count: "22.8K", pct: 36, color: "oklch(0.55 0.12 300)" },
+    { name: "B2C SaaS", count: "89.2K", pct: 88, color: "#6366f1" },
+    { name: "Content & Media", count: "45.1K", pct: 72, color: "#38bdf8" },
+    { name: "E-commerce", count: "38.7K", pct: 62, color: "#eab308" },
+    { name: "B2B SaaS", count: "31.4K", pct: 50, color: "#22c55e" },
+    { name: "FinTech", count: "22.8K", pct: 36, color: "#a855f7" },
   ]
 
   const topByAds = [...API_BRANDS].sort((x, y) => y.activeAds - x.activeAds).slice(0, 5)
@@ -370,13 +376,13 @@ function TrendsDashboardUI() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={fav(br.url) || "/placeholder.svg"} alt={br.name} className="w-3.5 h-3.5 rounded" />
                 <span className="text-[8px] text-[oklch(0.70_0_0)] flex-1 truncate">{br.name}</span>
-                <span className="text-[8px] font-mono text-[oklch(0.62_0.19_260)]">{new Intl.NumberFormat("en-US").format(br.activeAds)}</span>
+                <span className="text-[8px] font-mono text-[oklch(0.62_0.19_260)]">{fmtPlain(br.activeAds)}</span>
               </div>
             ))}
           </div>
           <div className="mt-3 pt-2 border-t border-[oklch(0.10_0.008_260)]">
             <p className="text-[8px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-2">Top Receita</p>
-            {topByRevenue.slice(0, 3).map((br, i) => (
+            {topByRevenue.slice(0, 3).map((br) => (
               <div key={br.name} className="flex items-center gap-1.5 mb-1">
                 <Flame className="w-2.5 h-2.5 text-[oklch(0.65_0.15_40)]" />
                 <span className="text-[8px] text-[oklch(0.70_0_0)] flex-1 truncate">{br.name}</span>
@@ -453,7 +459,6 @@ function AnalysisUI() {
         <div className="flex-1"><span className="text-[10px] font-semibold text-[oklch(0.88_0_0)]">{sky.name}</span><span className="text-[8px] text-[oklch(0.40_0_0)] ml-1.5">{sky.cat} - {sky.country}</span></div>
         <span className="text-[10px] font-mono font-bold text-[oklch(0.92_0_0)]">{fmt(sky.rev)}</span>
       </div>
-      {/* Demographics */}
       <div className="px-3 py-2 border-b border-[oklch(0.10_0.008_260)]">
         <p className="text-[7px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-1.5">Genero do Publico</p>
         <div className="flex items-center gap-2">
@@ -467,7 +472,6 @@ function AnalysisUI() {
           </div>
         </div>
       </div>
-      {/* Age distribution */}
       <div className="px-3 py-2 border-b border-[oklch(0.10_0.008_260)]">
         <p className="text-[7px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-1.5">Idade</p>
         <div className="flex items-end gap-1 h-10">
@@ -482,7 +486,6 @@ function AnalysisUI() {
           })}
         </div>
       </div>
-      {/* Top landing pages */}
       <div className="px-3 py-2">
         <p className="text-[7px] text-[oklch(0.40_0_0)] uppercase tracking-widest mb-1.5">Top Landing Pages</p>
         {Object.entries(detail.topLandingPages).slice(0, 3).map(([path, count]) => (
@@ -500,11 +503,11 @@ function AnalysisUI() {
 /* ── 8. ALERTS (real brand activity) ─────────────────────── */
 function AlertsUI() {
   const alerts = [
-    { brand: "Alibaba.com", url: "m.alibaba.com", event: `27.362 ads ativos monitorados`, time: "agora", type: "hot" },
-    { brand: "Shopify", url: "shopify.com", event: `773 de 812 ads ativos (95%)`, time: "2m", type: "new" },
-    { brand: "Samsung", url: "samsung.com", event: `100% dos ads ativos (419/419)`, time: "15m", type: "score" },
-    { brand: "Sky", url: "sky.com", event: `Reach: 1.7B pessoas - Ad spend: $174M`, time: "1h", type: "update" },
-    { brand: "OpenAI", url: "chatgpt.com", event: `MRR: $1.4M - 274 ads ativos`, time: "3h", type: "new" },
+    { brand: "Alibaba.com", url: "m.alibaba.com", event: "27.362 ads ativos monitorados", time: "agora", type: "hot" },
+    { brand: "Shopify", url: "shopify.com", event: "773 de 812 ads ativos (95%)", time: "2m", type: "new" },
+    { brand: "Samsung", url: "samsung.com", event: "100% dos ads ativos (419/419)", time: "15m", type: "score" },
+    { brand: "Sky", url: "sky.com", event: "Reach: 1.7B pessoas - Ad spend: $174M", time: "1h", type: "update" },
+    { brand: "OpenAI", url: "chatgpt.com", event: "MRR: $1.4M - 274 ads ativos", time: "3h", type: "new" },
   ]
 
   return (
@@ -556,10 +559,10 @@ export function BentoGrid() {
             <span className="text-sm text-[oklch(0.62_0.19_260)] font-medium">Funcionalidades</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[oklch(0.97_0_0)] mb-4 text-balance" style={{ fontFamily: "var(--font-sans)" }}>
-            Tudo que voce precisa para<br /><span className="gradient-text">dominar o mercado SaaS</span>
+            {"Tudo que voce precisa para"}<br /><span className="gradient-text">dominar o mercado SaaS</span>
           </h2>
           <p className="text-[oklch(0.55_0_0)] max-w-2xl mx-auto text-lg leading-relaxed">
-            Da descoberta a execucao. Ferramentas de inteligencia competitiva que transformam dados em oportunidades reais.
+            {"Da descoberta a execucao. Ferramentas de inteligencia competitiva que transformam dados em oportunidades reais."}
           </p>
         </motion.div>
 
