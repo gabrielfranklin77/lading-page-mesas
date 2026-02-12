@@ -123,8 +123,8 @@ function SaaSCard({ brand }: { brand: (typeof saasRows)[0][0] }) {
         <div className="flex items-center justify-between mb-1">
           <p className="text-[10px] text-[oklch(0.40_0_0)] flex items-center gap-1">
             <Play className="w-2.5 h-2.5" />
-            {brand.activeAds.toLocaleString()} ativos /{" "}
-            {brand.adsCount.toLocaleString()} total
+            {brand.activeAds.toLocaleString("en-US")} ativos /{" "}
+            {brand.adsCount.toLocaleString("en-US")} total
           </p>
           <span className="text-[10px] font-mono" style={{ color: adColor }}>
             {Math.round(adRatio * 100)}%
