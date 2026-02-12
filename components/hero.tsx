@@ -62,7 +62,7 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix: stri
 
   return (
     <span ref={ref} className="tabular-nums">
-      {count.toLocaleString("pt-BR")}
+      {new Intl.NumberFormat("pt-BR").format(count)}
       {suffix}
     </span>
   )

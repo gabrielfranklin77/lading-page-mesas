@@ -11,6 +11,13 @@ import {
   Sparkles,
 } from "lucide-react"
 
+// Deterministic number formatter (avoids hydration mismatch from locale differences)
+function fmtNum(n: number): string {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
+  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`
+  return String(n)
+}
+
 // Curated brands: real API data + Proven SaaS style brands
 const saasRows = [
   [
@@ -123,8 +130,8 @@ function SaaSCard({ brand }: { brand: (typeof saasRows)[0][0] }) {
         <div className="flex items-center justify-between mb-1">
           <p className="text-[10px] text-[oklch(0.40_0_0)] flex items-center gap-1">
             <Play className="w-2.5 h-2.5" />
-            {brand.activeAds.toLocaleString("en-US")} ativos /{" "}
-            {brand.adsCount.toLocaleString("en-US")} total
+            {fmtNum(brand.activeAds)} ativos /{" "}
+            {fmtNum(brand.adsCount)} total
           </p>
           <span className="text-[10px] font-mono" style={{ color: adColor }}>
             {Math.round(adRatio * 100)}%

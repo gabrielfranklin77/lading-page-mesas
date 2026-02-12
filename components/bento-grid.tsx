@@ -370,7 +370,7 @@ function TrendsDashboardUI() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={fav(br.url) || "/placeholder.svg"} alt={br.name} className="w-3.5 h-3.5 rounded" />
                 <span className="text-[8px] text-[oklch(0.70_0_0)] flex-1 truncate">{br.name}</span>
-                <span className="text-[8px] font-mono text-[oklch(0.62_0.19_260)]">{br.activeAds.toLocaleString()}</span>
+                <span className="text-[8px] font-mono text-[oklch(0.62_0.19_260)]">{new Intl.NumberFormat("en-US").format(br.activeAds)}</span>
               </div>
             ))}
           </div>

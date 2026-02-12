@@ -38,7 +38,7 @@ function Counter({
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
-      {count.toLocaleString("pt-BR")}
+      {new Intl.NumberFormat("pt-BR").format(count)}
       {suffix}
     </span>
   )
