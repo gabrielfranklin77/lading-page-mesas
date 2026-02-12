@@ -288,17 +288,22 @@ function BrandCard({ brand }: { brand: (typeof brands)[0] }) {
       </div>
 
       {/* Creative Preview */}
-      <div className="relative mx-4 rounded-xl overflow-hidden bg-[oklch(0.06_0.01_260)] aspect-video">
+      <div className="relative mx-4 rounded-xl overflow-hidden bg-[oklch(0.06_0.01_260)] aspect-video group">
         {brand.creativeType === "video" ? (
           <div className="relative w-full h-full">
-            <Image
-              src={brand.creativeUrl.replace(".mp4", ".jpg") || "/placeholder.svg"}
-              alt={`${brand.name} creative`}
-              fill
-              className="object-cover"
-              unoptimized
+            <video
+              src={brand.creativeUrl}
+              className="w-full h-full object-cover"
+              loop
+              muted
+              playsInline
+              onMouseEnter={(e) => e.currentTarget.play()}
+              onMouseLeave={(e) => {
+                e.currentTarget.pause()
+                e.currentTarget.currentTime = 0
+              }}
             />
-            <div className="absolute inset-0 bg-[oklch(0_0_0/0.4)] flex items-center justify-center">
+            <div className="absolute inset-0 bg-[oklch(0_0_0/0.4)] flex items-center justify-center opacity-100 group-hover:opacity-0 transition-opacity pointer-events-none">
               <div className="w-14 h-14 rounded-full bg-[oklch(1_0_0/0.15)] backdrop-blur-sm flex items-center justify-center border border-[oklch(1_0_0/0.2)]">
                 <Play className="w-6 h-6 text-[oklch(0.97_0_0)] ml-1" fill="currentColor" />
               </div>
